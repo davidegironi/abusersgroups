@@ -1,0 +1,163 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{48CBEC24-DB94-45BF-9437-ECFB2551F40B}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>AB.UsersGroups.Model</RootNamespace>
+    <AssemblyName>ABUsersGroupsModel</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ABDataModel">
+      <HintPath>..\packages\Ext\ABDataModel\ABDataModel.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.2\lib\net40\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\packages\EntityFramework.6.1.2\lib\net40\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ABUsersGroupsModel.cs" />
+    <Compile Include="Entity\Model_usersgroups.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_usersgroups.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\Model_usersgroups.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_usersgroups.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\Model_usersgroups.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model_usersgroups.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\ugp_groups.cs">
+      <DependentUpon>Model_usersgroups.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\ugp_groups2groups.cs">
+      <DependentUpon>Model_usersgroups.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\ugp_users.cs">
+      <DependentUpon>Model_usersgroups.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\ugp_users2groups.cs">
+      <DependentUpon>Model_usersgroups.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\ugp_usersextraattributes.cs">
+      <DependentUpon>Model_usersgroups.tt</DependentUpon>
+    </Compile>
+    <Compile Include="FixEfProviderServicesProblem.cs" />
+    <Compile Include="Repositories\UsersRepository.cs" />
+    <Compile Include="Repositories\Groups2GroupsRepository.cs" />
+    <Compile Include="Repositories\Users2GroupsRepository.cs" />
+    <Compile Include="Repositories\UsersExtraAttributesRepository.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Repositories\GroupsRepository.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="Entity\Model_usersgroups.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model_usersgroups.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="Entity\Model_usersgroups.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model_usersgroups.edmx</DependentUpon>
+      <LastGenOutput>Model_usersgroups.Context.cs</LastGenOutput>
+    </None>
+    <None Include="Entity\Model_usersgroups.edmx.diagram">
+      <DependentUpon>Model_usersgroups.edmx</DependentUpon>
+    </None>
+    <None Include="Entity\Model_usersgroups.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model_usersgroups.edmx</DependentUpon>
+      <LastGenOutput>Model_usersgroups.cs</LastGenOutput>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\packages\Ext\ABPermissionsModel\ABPermissionsModel.dll">
+      <Link>ABPermissionsModel.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\packages\Ext\ABSettingsModel\ABSettingsModel.dll">
+      <Link>ABSettingsModel.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\packages\Ext\ABUsersGroupsModelExtCall_PM1\ABUsersGroupsModelExtCall_PM1.dll">
+      <Link>ABUsersGroupsModelExtCall_PM1.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\packages\Ext\ABUsersGroupsModelExtCall_SM1\ABUsersGroupsModelExtCall_SM1.dll">
+      <Link>ABUsersGroupsModelExtCall_SM1.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\packages\Ext\ABUsersGroupsModelExtCall_UPLDAPM1\ABUsersGroupsModelExtCall_UPLDAPM1.dll">
+      <Link>ABUsersGroupsModelExtCall_UPLDAPM1.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\packages\Ext\ABUsersGroupsModelExtCall_UPM1\ABUsersGroupsModelExtCall_UPM1.dll">
+      <Link>ABUsersGroupsModelExtCall_UPM1.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\packages\Ext\ABUsersPassModel\ABUsersPassModel.dll">
+      <Link>ABUsersPassModel.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\packages\Ext\ABUsersPermissionsLDAPModel\ABUsersPermissionsLDAPModel.dll">
+      <Link>ABUsersPermissionsLDAPModel.dll</Link>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+    </PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,354 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="usersgroupsModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ugp_groups">
+          <Key>
+            <PropertyRef Name="groups_id" />
+          </Key>
+          <Property Name="groups_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="groups_name" Type="varchar" MaxLength="128" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ugp_groups2groups">
+          <Key>
+            <PropertyRef Name="groups_id" />
+            <PropertyRef Name="groups_id_members" />
+          </Key>
+          <Property Name="groups_id" Type="int" Nullable="false" />
+          <Property Name="groups_id_members" Type="int" Nullable="false" />
+          <Property Name="groups2groups_logusername" Type="varchar" MaxLength="256" />
+        </EntityType>
+        <EntityType Name="ugp_users">
+          <Key>
+            <PropertyRef Name="users_id" />
+          </Key>
+          <Property Name="users_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="users_username" Type="varchar" MaxLength="64" Nullable="false" />
+          <Property Name="users_displayname" Type="varchar" MaxLength="256" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ugp_users2groups">
+          <Key>
+            <PropertyRef Name="users_id" />
+            <PropertyRef Name="groups_id" />
+          </Key>
+          <Property Name="users_id" Type="int" Nullable="false" />
+          <Property Name="groups_id" Type="int" Nullable="false" />
+          <Property Name="users2groups_logusername" Type="varchar" MaxLength="256" />
+        </EntityType>
+        <EntityType Name="ugp_usersextraattributes">
+          <Key>
+            <PropertyRef Name="usersextraattributes_id" />
+          </Key>
+          <Property Name="usersextraattributes_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="users_id" Type="int" Nullable="false" />
+          <Property Name="usersextraattributes_key" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="usersextraattributes_value" Type="varchar" MaxLength="256" />
+        </EntityType>
+        <Association Name="FK_ugp_groups2groups_ugp_groups">
+          <End Role="ugp_groups" Type="Self.ugp_groups" Multiplicity="1" />
+          <End Role="ugp_groups2groups" Type="Self.ugp_groups2groups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_groups">
+              <PropertyRef Name="groups_id" />
+            </Principal>
+            <Dependent Role="ugp_groups2groups">
+              <PropertyRef Name="groups_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_groups2groups_ugp_groups1">
+          <End Role="ugp_groups" Type="Self.ugp_groups" Multiplicity="1" />
+          <End Role="ugp_groups2groups" Type="Self.ugp_groups2groups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_groups">
+              <PropertyRef Name="groups_id" />
+            </Principal>
+            <Dependent Role="ugp_groups2groups">
+              <PropertyRef Name="groups_id_members" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_users2groups_ugp_groups">
+          <End Role="ugp_groups" Type="Self.ugp_groups" Multiplicity="1" />
+          <End Role="ugp_users2groups" Type="Self.ugp_users2groups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_groups">
+              <PropertyRef Name="groups_id" />
+            </Principal>
+            <Dependent Role="ugp_users2groups">
+              <PropertyRef Name="groups_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_users2groups_ugp_users">
+          <End Role="ugp_users" Type="Self.ugp_users" Multiplicity="1" />
+          <End Role="ugp_users2groups" Type="Self.ugp_users2groups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_users">
+              <PropertyRef Name="users_id" />
+            </Principal>
+            <Dependent Role="ugp_users2groups">
+              <PropertyRef Name="users_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_usersextraattributes_ugp_users">
+          <End Role="ugp_users" Type="Self.ugp_users" Multiplicity="1" />
+          <End Role="ugp_usersextraattributes" Type="Self.ugp_usersextraattributes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_users">
+              <PropertyRef Name="users_id" />
+            </Principal>
+            <Dependent Role="ugp_usersextraattributes">
+              <PropertyRef Name="users_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="usersgroupsModelStoreContainer">
+          <EntitySet Name="ugp_groups" EntityType="Self.ugp_groups" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ugp_groups2groups" EntityType="Self.ugp_groups2groups" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ugp_users" EntityType="Self.ugp_users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ugp_users2groups" EntityType="Self.ugp_users2groups" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ugp_usersextraattributes" EntityType="Self.ugp_usersextraattributes" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ugp_groups2groups_ugp_groups" Association="Self.FK_ugp_groups2groups_ugp_groups">
+            <End Role="ugp_groups" EntitySet="ugp_groups" />
+            <End Role="ugp_groups2groups" EntitySet="ugp_groups2groups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_groups2groups_ugp_groups1" Association="Self.FK_ugp_groups2groups_ugp_groups1">
+            <End Role="ugp_groups" EntitySet="ugp_groups" />
+            <End Role="ugp_groups2groups" EntitySet="ugp_groups2groups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_users2groups_ugp_groups" Association="Self.FK_ugp_users2groups_ugp_groups">
+            <End Role="ugp_groups" EntitySet="ugp_groups" />
+            <End Role="ugp_users2groups" EntitySet="ugp_users2groups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_users2groups_ugp_users" Association="Self.FK_ugp_users2groups_ugp_users">
+            <End Role="ugp_users" EntitySet="ugp_users" />
+            <End Role="ugp_users2groups" EntitySet="ugp_users2groups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_usersextraattributes_ugp_users" Association="Self.FK_ugp_usersextraattributes_ugp_users">
+            <End Role="ugp_users" EntitySet="ugp_users" />
+            <End Role="ugp_usersextraattributes" EntitySet="ugp_usersextraattributes" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="usersgroupsModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ugp_groups">
+          <Key>
+            <PropertyRef Name="groups_id" />
+          </Key>
+          <Property Name="groups_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="groups_name" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="ugp_groups2groups" Relationship="Self.FK_ugp_groups2groups_ugp_groups" FromRole="ugp_groups" ToRole="ugp_groups2groups" />
+          <NavigationProperty Name="ugp_groups2groups1" Relationship="Self.FK_ugp_groups2groups_ugp_groups1" FromRole="ugp_groups" ToRole="ugp_groups2groups" />
+          <NavigationProperty Name="ugp_users2groups" Relationship="Self.FK_ugp_users2groups_ugp_groups" FromRole="ugp_groups" ToRole="ugp_users2groups" />
+        </EntityType>
+        <EntityType Name="ugp_groups2groups">
+          <Key>
+            <PropertyRef Name="groups_id" />
+            <PropertyRef Name="groups_id_members" />
+          </Key>
+          <Property Name="groups_id" Type="Int32" Nullable="false" />
+          <Property Name="groups_id_members" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="ugp_groups" Relationship="Self.FK_ugp_groups2groups_ugp_groups" FromRole="ugp_groups2groups" ToRole="ugp_groups" />
+          <NavigationProperty Name="ugp_groups1" Relationship="Self.FK_ugp_groups2groups_ugp_groups1" FromRole="ugp_groups2groups" ToRole="ugp_groups" />
+          <Property Name="groups2groups_logusername" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="ugp_users">
+          <Key>
+            <PropertyRef Name="users_id" />
+          </Key>
+          <Property Name="users_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="users_username" Type="String" MaxLength="64" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="users_displayname" Type="String" MaxLength="256" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="ugp_users2groups" Relationship="Self.FK_ugp_users2groups_ugp_users" FromRole="ugp_users" ToRole="ugp_users2groups" />
+          <NavigationProperty Name="ugp_usersextraattributes" Relationship="Self.FK_ugp_usersextraattributes_ugp_users" FromRole="ugp_users" ToRole="ugp_usersextraattributes" />
+        </EntityType>
+        <EntityType Name="ugp_users2groups">
+          <Key>
+            <PropertyRef Name="users_id" />
+            <PropertyRef Name="groups_id" />
+          </Key>
+          <Property Name="users_id" Type="Int32" Nullable="false" />
+          <Property Name="groups_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="ugp_groups" Relationship="Self.FK_ugp_users2groups_ugp_groups" FromRole="ugp_users2groups" ToRole="ugp_groups" />
+          <NavigationProperty Name="ugp_users" Relationship="Self.FK_ugp_users2groups_ugp_users" FromRole="ugp_users2groups" ToRole="ugp_users" />
+          <Property Name="users2groups_logusername" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="ugp_usersextraattributes">
+          <Key>
+            <PropertyRef Name="usersextraattributes_id" />
+          </Key>
+          <Property Name="usersextraattributes_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="users_id" Type="Int32" Nullable="false" />
+          <Property Name="usersextraattributes_key" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="usersextraattributes_value" Type="String" MaxLength="256" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ugp_users" Relationship="Self.FK_ugp_usersextraattributes_ugp_users" FromRole="ugp_usersextraattributes" ToRole="ugp_users" />
+        </EntityType>
+        <Association Name="FK_ugp_groups2groups_ugp_groups">
+          <End Role="ugp_groups" Type="Self.ugp_groups" Multiplicity="1" />
+          <End Role="ugp_groups2groups" Type="Self.ugp_groups2groups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_groups">
+              <PropertyRef Name="groups_id" />
+            </Principal>
+            <Dependent Role="ugp_groups2groups">
+              <PropertyRef Name="groups_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_groups2groups_ugp_groups1">
+          <End Role="ugp_groups" Type="Self.ugp_groups" Multiplicity="1" />
+          <End Role="ugp_groups2groups" Type="Self.ugp_groups2groups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_groups">
+              <PropertyRef Name="groups_id" />
+            </Principal>
+            <Dependent Role="ugp_groups2groups">
+              <PropertyRef Name="groups_id_members" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_users2groups_ugp_groups">
+          <End Role="ugp_groups" Type="Self.ugp_groups" Multiplicity="1" />
+          <End Role="ugp_users2groups" Type="Self.ugp_users2groups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_groups">
+              <PropertyRef Name="groups_id" />
+            </Principal>
+            <Dependent Role="ugp_users2groups">
+              <PropertyRef Name="groups_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_users2groups_ugp_users">
+          <End Role="ugp_users" Type="Self.ugp_users" Multiplicity="1" />
+          <End Role="ugp_users2groups" Type="Self.ugp_users2groups" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_users">
+              <PropertyRef Name="users_id" />
+            </Principal>
+            <Dependent Role="ugp_users2groups">
+              <PropertyRef Name="users_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ugp_usersextraattributes_ugp_users">
+          <End Role="ugp_users" Type="Self.ugp_users" Multiplicity="1" />
+          <End Role="ugp_usersextraattributes" Type="Self.ugp_usersextraattributes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_users">
+              <PropertyRef Name="users_id" />
+            </Principal>
+            <Dependent Role="ugp_usersextraattributes">
+              <PropertyRef Name="users_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="usersgroupsEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ugp_groups" EntityType="Self.ugp_groups" />
+          <EntitySet Name="ugp_groups2groups" EntityType="Self.ugp_groups2groups" />
+          <EntitySet Name="ugp_users" EntityType="Self.ugp_users" />
+          <EntitySet Name="ugp_users2groups" EntityType="Self.ugp_users2groups" />
+          <EntitySet Name="ugp_usersextraattributes" EntityType="Self.ugp_usersextraattributes" />
+          <AssociationSet Name="FK_ugp_groups2groups_ugp_groups" Association="Self.FK_ugp_groups2groups_ugp_groups">
+            <End Role="ugp_groups" EntitySet="ugp_groups" />
+            <End Role="ugp_groups2groups" EntitySet="ugp_groups2groups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_groups2groups_ugp_groups1" Association="Self.FK_ugp_groups2groups_ugp_groups1">
+            <End Role="ugp_groups" EntitySet="ugp_groups" />
+            <End Role="ugp_groups2groups" EntitySet="ugp_groups2groups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_users2groups_ugp_groups" Association="Self.FK_ugp_users2groups_ugp_groups">
+            <End Role="ugp_groups" EntitySet="ugp_groups" />
+            <End Role="ugp_users2groups" EntitySet="ugp_users2groups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_users2groups_ugp_users" Association="Self.FK_ugp_users2groups_ugp_users">
+            <End Role="ugp_users" EntitySet="ugp_users" />
+            <End Role="ugp_users2groups" EntitySet="ugp_users2groups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ugp_usersextraattributes_ugp_users" Association="Self.FK_ugp_usersextraattributes_ugp_users">
+            <End Role="ugp_users" EntitySet="ugp_users" />
+            <End Role="ugp_usersextraattributes" EntitySet="ugp_usersextraattributes" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="usersgroupsModelStoreContainer" CdmEntityContainer="usersgroupsEntities">
+          <EntitySetMapping Name="ugp_groups">
+            <EntityTypeMapping TypeName="usersgroupsModel.ugp_groups">
+              <MappingFragment StoreEntitySet="ugp_groups">
+                <ScalarProperty Name="groups_id" ColumnName="groups_id" />
+                <ScalarProperty Name="groups_name" ColumnName="groups_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ugp_groups2groups">
+            <EntityTypeMapping TypeName="usersgroupsModel.ugp_groups2groups">
+              <MappingFragment StoreEntitySet="ugp_groups2groups">
+                <ScalarProperty Name="groups2groups_logusername" ColumnName="groups2groups_logusername" />
+                <ScalarProperty Name="groups_id" ColumnName="groups_id" />
+                <ScalarProperty Name="groups_id_members" ColumnName="groups_id_members" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ugp_users">
+            <EntityTypeMapping TypeName="usersgroupsModel.ugp_users">
+              <MappingFragment StoreEntitySet="ugp_users">
+                <ScalarProperty Name="users_id" ColumnName="users_id" />
+                <ScalarProperty Name="users_username" ColumnName="users_username" />
+                <ScalarProperty Name="users_displayname" ColumnName="users_displayname" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ugp_users2groups">
+            <EntityTypeMapping TypeName="usersgroupsModel.ugp_users2groups">
+              <MappingFragment StoreEntitySet="ugp_users2groups">
+                <ScalarProperty Name="users2groups_logusername" ColumnName="users2groups_logusername" />
+                <ScalarProperty Name="users_id" ColumnName="users_id" />
+                <ScalarProperty Name="groups_id" ColumnName="groups_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ugp_usersextraattributes">
+            <EntityTypeMapping TypeName="usersgroupsModel.ugp_usersextraattributes">
+              <MappingFragment StoreEntitySet="ugp_usersextraattributes">
+                <ScalarProperty Name="usersextraattributes_id" ColumnName="usersextraattributes_id" />
+                <ScalarProperty Name="users_id" ColumnName="users_id" />
+                <ScalarProperty Name="usersextraattributes_key" ColumnName="usersextraattributes_key" />
+                <ScalarProperty Name="usersextraattributes_value" ColumnName="usersextraattributes_value" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
