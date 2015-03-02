@@ -114,40 +114,6 @@
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
-  <ItemGroup>
-    <Content Include="..\packages\Ext\ABPermissionsModel\ABPermissionsModel.dll">
-      <Link>ABPermissionsModel.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\packages\Ext\ABSettingsModel\ABSettingsModel.dll">
-      <Link>ABSettingsModel.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\packages\Ext\ABUsersGroupsModelExtCall_PM1\ABUsersGroupsModelExtCall_PM1.dll">
-      <Link>ABUsersGroupsModelExtCall_PM1.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\packages\Ext\ABUsersGroupsModelExtCall_SM1\ABUsersGroupsModelExtCall_SM1.dll">
-      <Link>ABUsersGroupsModelExtCall_SM1.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\packages\Ext\ABUsersGroupsModelExtCall_UPLDAPM1\ABUsersGroupsModelExtCall_UPLDAPM1.dll">
-      <Link>ABUsersGroupsModelExtCall_UPLDAPM1.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\packages\Ext\ABUsersGroupsModelExtCall_UPM1\ABUsersGroupsModelExtCall_UPM1.dll">
-      <Link>ABUsersGroupsModelExtCall_UPM1.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\packages\Ext\ABUsersPassModel\ABUsersPassModel.dll">
-      <Link>ABUsersPassModel.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\packages\Ext\ABUsersPermissionsLDAPModel\ABUsersPermissionsLDAPModel.dll">
-      <Link>ABUsersPermissionsLDAPModel.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>
