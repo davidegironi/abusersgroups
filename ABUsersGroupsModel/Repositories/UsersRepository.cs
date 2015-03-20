@@ -145,15 +145,16 @@ namespace AB.UsersGroups.Model
             return ret;
         }
 
-        
+
         /// <summary>
         /// Check if Users can be removed
         /// </summary>
         /// <param name="checkForeingKeys"></param>
+        /// <param name="excludedForeingKeys"></param>
         /// <param name="errors"></param>
         /// <param name="items"></param>
         /// <returns></returns>
-        public override bool CanRemove(bool checkForeingKeys, ref string[] errors, params ugp_users[] items)
+        public override bool CanRemove(bool checkForeingKeys, string[] excludedForeingKeys, ref string[] errors, params ugp_users[] items)
         {
             errors = new string[] { };
 
