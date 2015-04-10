@@ -145,7 +145,6 @@ namespace AB.UsersGroups.Model
             return ret;
         }
 
-
         /// <summary>
         /// Check if Users can be removed
         /// </summary>
@@ -158,7 +157,7 @@ namespace AB.UsersGroups.Model
         {
             errors = new string[] { };
 
-            bool ret = base.CanRemove(checkForeingKeys, ref errors, items);
+            bool ret = base.CanRemove(checkForeingKeys, excludedForeingKeys, ref errors, items);
             if (!ret)
                 return ret;
 

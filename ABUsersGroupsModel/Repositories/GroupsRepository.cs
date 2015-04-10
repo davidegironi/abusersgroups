@@ -147,7 +147,7 @@ namespace AB.UsersGroups.Model
             errors = new string[] { };
 
             //do not check foreings
-            bool ret = base.CanRemove(false, ref errors, items);
+            bool ret = base.CanRemove(false, excludedForeingKeys, ref errors, items);
             if (!ret)
                 return ret;
 
