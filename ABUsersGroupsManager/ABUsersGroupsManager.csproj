@@ -86,9 +86,6 @@
     <Reference Include="ABUIGHF">
       <HintPath>..\packages\Ext\ABUIGHF\ABUIGHF.dll</HintPath>
     </Reference>
-    <Reference Include="ABUtilsUI">
-      <HintPath>..\packages\Ext\ABUtilsUI\ABUtilsUI.dll</HintPath>
-    </Reference>
     <Reference Include="IABUserLogin">
       <HintPath>..\packages\Ext\ABUIGHF\IABUserLogin.dll</HintPath>
     </Reference>

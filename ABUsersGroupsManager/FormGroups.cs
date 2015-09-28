@@ -11,7 +11,6 @@ using System.Data;
 using System.Linq;
 using System.Windows.Forms;
 using AB.UsersGroups.Manager.Objects.View;
-using AB.Utils.UI.Helpers;
 using AB.UsersGroups.Model;
 using AB.UsersGroups.Model.Entity;
 using AB.UI.GHF;
@@ -197,22 +196,20 @@ namespace AB.UsersGroups.Manager
         private void ReloadComboboxes()
         {
             //load groups combobox
-            comboBox_tabUsers2groups_groupsmove.Items.Clear();
-            comboBox_tabGroups2groups_groups.Items.Clear();
-            foreach (ugp_groups a in usergroupsmodel.Groups.List().OrderBy(q => q.groups_name))
-            {
-                comboBox_tabUsers2groups_groupsmove.Items.Add(new ABComboBoxItem(a.groups_id.ToString(), a.groups_name + " (" + a.groups_id.ToString() + ")"));
-                comboBox_tabGroups2groups_groups.Items.Add(new ABComboBoxItem(a.groups_id.ToString(), a.groups_name + " (" + a.groups_id.ToString() + ")"));
-            }
+            comboBox_tabUsers2groups_groupsmove.DataSource = usergroupsmodel.Groups.List().Select(r => new { name = r.groups_name + " (" + r.groups_id.ToString() + ")", r.groups_id }).OrderBy(r => r.name).ToArray();
+            comboBox_tabUsers2groups_groupsmove.DisplayMember = "name";
+            comboBox_tabUsers2groups_groupsmove.ValueMember = "groups_id";
             comboBox_tabUsers2groups_groupsmove.SelectedIndex = -1;
+
+            comboBox_tabGroups2groups_groups.DataSource = usergroupsmodel.Groups.List().Select(r => new { name = r.groups_name + " (" + r.groups_id.ToString() + ")", r.groups_id }).OrderBy(r => r.name).ToArray();
+            comboBox_tabGroups2groups_groups.DisplayMember = "name";
+            comboBox_tabGroups2groups_groups.ValueMember = "groups_id";
             comboBox_tabGroups2groups_groups.SelectedIndex = -1;
 
             //load users combobox
-            comboBox_tabUsers2groups_users.Items.Clear();
-            foreach (ugp_users a in usergroupsmodel.Users.List().OrderBy(q => q.users_username))
-            {
-                comboBox_tabUsers2groups_users.Items.Add(new ABComboBoxItem(a.users_id.ToString(), a.users_username + " (" + a.users_id.ToString() + ")"));
-            }
+            comboBox_tabUsers2groups_users.DataSource = usergroupsmodel.Users.List().Select(r => new { name = r.users_username + " (" + r.users_id.ToString() + ")", r.users_id }).OrderBy(r => r.name).ToArray();
+            comboBox_tabUsers2groups_users.DisplayMember = "name";
+            comboBox_tabUsers2groups_users.ValueMember = "users_id";
             comboBox_tabUsers2groups_users.SelectedIndex = -1;
         }
 
@@ -364,7 +361,7 @@ namespace AB.UsersGroups.Manager
         {
             object ret = ABUIGHFData.LoadEntityFromCurrentBindingSource<ugp_groups2groups, ABUsersGroupsModel>(usergroupsmodel.Groups2Groups, vGroups2groupsBindingSource, new string[] { "groups_id", "groups_id_members" });
             if(ret != null)
-                ABComboBoxItem.SelectItemById(comboBox_tabGroups2groups_groups, ((ugp_groups2groups)ret).groups_id_members);
+                comboBox_tabGroups2groups_groups.SelectedValue = ((ugp_groups2groups)ret).groups_id_members;
             return ret;
         }
 
@@ -384,7 +381,7 @@ namespace AB.UsersGroups.Manager
                 AddClick(tabElement_tabGroups2groups);
 
                 ((ugp_groups2groups)ugp_groups2groupsBindingSource.Current).groups_id = (((DataRowView)vGroupsBindingSource.Current).Row).Field<int>("groups_id");
-                ((ugp_groups2groups)ugp_groups2groupsBindingSource.Current).groups_id_members = Convert.ToInt32(((ABComboBoxItem)comboBox_tabGroups2groups_groups.SelectedItem).Id);
+                ((ugp_groups2groups)ugp_groups2groupsBindingSource.Current).groups_id_members = Convert.ToInt32(comboBox_tabGroups2groups_groups.SelectedValue);
                 ((ugp_groups2groups)ugp_groups2groupsBindingSource.Current).groups2groups_logusername = Program.uighfApplication.UserLogin.LogUsername;
 
                 SaveClick(tabElement_tabGroups2groups);
@@ -439,7 +436,7 @@ namespace AB.UsersGroups.Manager
         {
             object ret = ABUIGHFData.LoadEntityFromCurrentBindingSource<ugp_users2groups, ABUsersGroupsModel>(usergroupsmodel.Users2Groups, vUsers2groupsBindingSource, new string[] { "users_id", "groups_id" });
             if (ret != null)
-                ABComboBoxItem.SelectItemById(comboBox_tabUsers2groups_users, ((ugp_users2groups)ret).users_id);
+                comboBox_tabUsers2groups_users.SelectedValue = ((ugp_users2groups)ret).users_id;
             return ret;
         }
 
@@ -459,7 +456,7 @@ namespace AB.UsersGroups.Manager
                 AddClick(tabElement_tabUsers2groups);
 
                 ((ugp_users2groups)ugp_users2groupsBindingSource.Current).groups_id = (((DataRowView)vGroupsBindingSource.Current).Row).Field<int>("groups_id");
-                ((ugp_users2groups)ugp_users2groupsBindingSource.Current).users_id = Convert.ToInt32(((ABComboBoxItem)comboBox_tabUsers2groups_users.SelectedItem).Id);
+                ((ugp_users2groups)ugp_users2groupsBindingSource.Current).users_id = Convert.ToInt32(comboBox_tabUsers2groups_users.SelectedValue);
                 ((ugp_users2groups)ugp_users2groupsBindingSource.Current).users2groups_logusername = Program.uighfApplication.UserLogin.LogUsername;
 
                 SaveClick(tabElement_tabUsers2groups);
@@ -478,12 +475,12 @@ namespace AB.UsersGroups.Manager
             int users_id = -1;
             if (comboBox_tabUsers2groups_users.SelectedIndex != -1)
             {
-                users_id = Convert.ToInt32(((ABComboBoxItem)comboBox_tabUsers2groups_users.SelectedItem).Id);
+                users_id = Convert.ToInt32(comboBox_tabUsers2groups_users.SelectedValue);
             }
 
             if (groups_id != -1 && users_id != -1)
             {
-                int groupsmove_id = Convert.ToInt32(((ABComboBoxItem)comboBox_tabUsers2groups_groupsmove.SelectedItem).Id);
+                int groupsmove_id = Convert.ToInt32(comboBox_tabUsers2groups_groupsmove.SelectedValue);
 
                 ugp_users2groups item = usergroupsmodel.Users2Groups.List(r => r.groups_id == groups_id && r.users_id == users_id).FirstOrDefault();
 
@@ -533,12 +530,12 @@ namespace AB.UsersGroups.Manager
             int users_id = -1;
             if (comboBox_tabUsers2groups_users.SelectedIndex != -1)
             {
-                users_id = Convert.ToInt32(((ABComboBoxItem)comboBox_tabUsers2groups_users.SelectedItem).Id);
+                users_id = Convert.ToInt32(comboBox_tabUsers2groups_users.SelectedValue);
             }
 
             if (groups_id != -1 && users_id != -1)
             {
-                int groupsmove_id = Convert.ToInt32(((ABComboBoxItem)comboBox_tabUsers2groups_groupsmove.SelectedItem).Id);
+                int groupsmove_id = Convert.ToInt32(comboBox_tabUsers2groups_groupsmove.SelectedValue);
 
                 if (groupsmove_id != -1 && groupsmove_id != groups_id)
                 {
