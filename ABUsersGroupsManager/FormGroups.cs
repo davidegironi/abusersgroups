@@ -5,17 +5,16 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Data.Model.Helpers;
+using AB.UI.GHF;
+using AB.UsersGroups.Manager.Objects.View;
+using AB.UsersGroups.Model;
+using AB.UsersGroups.Model.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
-using AB.UsersGroups.Manager.Objects.View;
-using AB.UsersGroups.Model;
-using AB.UsersGroups.Model.Entity;
-using AB.UI.GHF;
-using System.IO;
-using AB.Data.Model.Helpers;
 
 namespace AB.UsersGroups.Manager
 {
@@ -27,7 +26,7 @@ namespace AB.UsersGroups.Manager
         private TabElement tabElement_tabGroups2groups2 = new TabElement();
 
         private ABUsersGroupsModel usergroupsmodel = new ABUsersGroupsModel(true);
-        
+
         public FormGroups()
         {
             InitializeComponent();
@@ -112,7 +111,7 @@ namespace AB.UsersGroups.Manager
                 AfterSaveAction = AfterSaveAction_tabGroups2groups,
 
                 IsConcurrencyHelperEnabled = false,
-                
+
                 IsConsistencyCheckOnSaveEnabled = false,
 
                 AddButton = button_tabGroups2groups_add,
@@ -222,7 +221,7 @@ namespace AB.UsersGroups.Manager
             comboBox_tabGroups2groups_groups.SelectedIndex = -1;
             comboBox_tabUsers2groups_users.SelectedIndex = -1;
         }
-             
+
 
         #region filters
 
@@ -263,7 +262,7 @@ namespace AB.UsersGroups.Manager
             }
             catch { }
         }
-        
+
         private void textBox_filter_groups_id_TextChanged(object sender, EventArgs e)
         {
             SetFilter();
@@ -340,7 +339,7 @@ namespace AB.UsersGroups.Manager
             {
                 groups_id = (((DataRowView)vGroupsBindingSource.Current).Row).Field<int>("groups_id");
             }
-            
+
             //load datasource
             IEnumerable<VGroups2groups> vGroups2groups =
                 usergroupsmodel.Groups2Groups.List(
@@ -349,7 +348,7 @@ namespace AB.UsersGroups.Manager
                 {
                     groups_id = r.groups_id,
                     groups_id_members = r.groups_id_members,
-                    groupname = usergroupsmodel.Groups.List(q => q.groups_id == r.groups_id_members).FirstOrDefault().groups_name
+                    groupname = usergroupsmodel.Groups.FirstOrDefault(q => q.groups_id == r.groups_id_members).groups_name
                 }).ToList();
 
             ret = ABDataTableUtils.ToDataTable<VGroups2groups>(vGroups2groups);
@@ -360,7 +359,7 @@ namespace AB.UsersGroups.Manager
         private object GetDataSourceEdit_tabGroups2groups()
         {
             object ret = ABUIGHFData.LoadEntityFromCurrentBindingSource<ugp_groups2groups, ABUsersGroupsModel>(usergroupsmodel.Groups2Groups, vGroups2groupsBindingSource, new string[] { "groups_id", "groups_id_members" });
-            if(ret != null)
+            if (ret != null)
                 comboBox_tabGroups2groups_groups.SelectedValue = ((ugp_groups2groups)ret).groups_id_members;
             return ret;
         }
@@ -400,7 +399,7 @@ namespace AB.UsersGroups.Manager
         }
 
         #endregion
-        
+
 
         #region tabUsers2groups
 
@@ -423,8 +422,8 @@ namespace AB.UsersGroups.Manager
                 {
                     users_id = r.users_id,
                     groups_id = r.groups_id,
-                    username = usergroupsmodel.Users.List(q => q.users_id == r.users_id).FirstOrDefault().users_username,
-                    groupname = usergroupsmodel.Groups.List(q => q.groups_id == r.groups_id).FirstOrDefault().groups_name,
+                    username = usergroupsmodel.Users.FirstOrDefault(q => q.users_id == r.users_id).users_username,
+                    groupname = usergroupsmodel.Groups.FirstOrDefault(q => q.groups_id == r.groups_id).groups_name,
                 }).ToList();
 
             ret = ABDataTableUtils.ToDataTable<VUsers2groups>(vUsers2groups);
@@ -463,7 +462,7 @@ namespace AB.UsersGroups.Manager
                 ReloadAfterSave(tabElement_tabUsers2groups, (ugp_users2groups)ugp_users2groupsBindingSource.Current);
             }
         }
-        
+
         private void button_tabUsers2groups_move_Click(object sender, EventArgs e)
         {
             int groups_id = -1;
@@ -482,14 +481,14 @@ namespace AB.UsersGroups.Manager
             {
                 int groupsmove_id = Convert.ToInt32(comboBox_tabUsers2groups_groupsmove.SelectedValue);
 
-                ugp_users2groups item = usergroupsmodel.Users2Groups.List(r => r.groups_id == groups_id && r.users_id == users_id).FirstOrDefault();
+                ugp_users2groups item = usergroupsmodel.Users2Groups.FirstOrDefault(r => r.groups_id == groups_id && r.users_id == users_id);
 
                 if (item != null && groupsmove_id != groups_id)
                 {
                     if (MessageBox.Show("Do you really want to move this item?", "Deleting", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
                     {
                         bool moved = false;
-                        if (usergroupsmodel.Users2Groups.List(r => r.groups_id == groupsmove_id && r.users_id == users_id).Count() <= 0)
+                        if (!usergroupsmodel.Users2Groups.Any(r => r.groups_id == groupsmove_id && r.users_id == users_id))
                         {
                             //add current item
                             ugp_users2groups item2 = new ugp_users2groups();
@@ -543,7 +542,7 @@ namespace AB.UsersGroups.Manager
                     {
                         foreach (ugp_users2groups u in usergroupsmodel.Users2Groups.List(r => r.groups_id == groups_id).ToList())
                         {
-                            if (usergroupsmodel.Users2Groups.List(r => r.groups_id == groupsmove_id && r.users_id == u.users_id).Count() <= 0)
+                            if (!usergroupsmodel.Users2Groups.Any(r => r.groups_id == groupsmove_id && r.users_id == u.users_id))
                             {
                                 //add current item
                                 ugp_users2groups item2 = new ugp_users2groups();
@@ -556,7 +555,7 @@ namespace AB.UsersGroups.Manager
                             }
 
                             //remove current item
-                            ugp_users2groups item = usergroupsmodel.Users2Groups.List(r => r.groups_id == groups_id && r.users_id == u.users_id).FirstOrDefault();
+                            ugp_users2groups item = usergroupsmodel.Users2Groups.FirstOrDefault(r => r.groups_id == groups_id && r.users_id == u.users_id);
                             if (item != null)
                             {
                                 if (usergroupsmodel.Users2Groups.CanRemove(item))
@@ -584,7 +583,7 @@ namespace AB.UsersGroups.Manager
 
         #endregion
 
-        
+
         #region tabGroups2groups2
 
         private object GetDataSourceList_tabGroups2groups2()
@@ -606,7 +605,7 @@ namespace AB.UsersGroups.Manager
                 {
                     groups_id = r.groups_id,
                     groups_id_members = r.groups_id_members,
-                    groupname = usergroupsmodel.Groups.List(q => q.groups_id == r.groups_id).FirstOrDefault().groups_name
+                    groupname = usergroupsmodel.Groups.FirstOrDefault(q => q.groups_id == r.groups_id).groups_name
                 }).ToList();
 
             ret = ABDataTableUtils.ToDataTable<VGroups2groups>(vGroups2groups);
@@ -615,6 +614,6 @@ namespace AB.UsersGroups.Manager
         }
 
         #endregion
-           
+
     }
 }

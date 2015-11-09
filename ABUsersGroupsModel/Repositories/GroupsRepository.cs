@@ -69,7 +69,7 @@ namespace AB.UsersGroups.Model
 
                 if (ret)
                 {
-                    if (List(r => r.groups_name == item.groups_name).Count() > 0)
+                    if (Any(r => r.groups_name == item.groups_name))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Group already inserted." }).ToArray();
@@ -119,7 +119,7 @@ namespace AB.UsersGroups.Model
 
                 if (ret)
                 {
-                    if (List(r => r.groups_id != item.groups_id && r.groups_name == item.groups_name).Count() > 0)
+                    if (Any(r => r.groups_id != item.groups_id && r.groups_name == item.groups_name))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Group already inserted." }).ToArray();
@@ -153,7 +153,7 @@ namespace AB.UsersGroups.Model
 
             foreach (ugp_groups item in items)
             {
-                if (BaseModel.Users2Groups.List(r => r.groups_id == item.groups_id).Count() > 0)
+                if (BaseModel.Users2Groups.Any(r => r.groups_id == item.groups_id))
                 {
                     ret = false;
                     errors = errors.Concat(new string[] { "Groups has Users dependencies." }).ToArray();

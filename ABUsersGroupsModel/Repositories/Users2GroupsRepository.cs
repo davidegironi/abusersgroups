@@ -36,7 +36,7 @@ namespace AB.UsersGroups.Model
 
                 if (ret)
                 {
-                    if (List(r => r.groups_id == item.groups_id && r.users_id == item.users_id).Count() > 0)
+                    if (Any(r => r.groups_id == item.groups_id && r.users_id == item.users_id))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Group already inserted." }).ToArray();

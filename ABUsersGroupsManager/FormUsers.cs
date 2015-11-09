@@ -5,17 +5,16 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Data.Model.Helpers;
+using AB.UI.GHF;
+using AB.UsersGroups.Manager.Objects.View;
+using AB.UsersGroups.Model;
+using AB.UsersGroups.Model.Entity;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
-using AB.UsersGroups.Manager.Objects.View;
-using AB.UsersGroups.Model;
-using AB.UsersGroups.Model.Entity;
-using System.IO;
-using AB.UI.GHF;
-using AB.Data.Model.Helpers;
 
 namespace AB.UsersGroups.Manager
 {
@@ -76,13 +75,13 @@ namespace AB.UsersGroups.Manager
 
                 IsConcurrencyHelperEnabled = true,
                 GetConcurrencyHelperRecord = GetConcurrencyHelperRecord_tabHome,
-                
+
                 IsConsistencyCheckOnSaveEnabled = true,
                 GetEditValues = GetDataSourceEditValues_tabHome,
                 AreEditValuesChanged = AreDataSourceEditValuesChanged_tabHome,
                 EditValuesViewerParseFieldValuesFunc = null,
                 EditValuesViewerParseFieldNameDict = null,
-                
+
                 AddButton = button_tabHome_new,
                 UpdateButton = button_tabHome_edit,
                 RemoveButton = button_tabHome_delete,
@@ -159,7 +158,7 @@ namespace AB.UsersGroups.Manager
                 Add = Add_tabUsers2groups,
                 Remove = Remove_tabUsers2groups,
             };
-            
+
             TabElements.Add(tabElement_tabHome);
             TabElements.Add(tabElement_tabExtraattributes);
             TabElements.Add(tabElement_tabUsers2groups);
@@ -205,7 +204,7 @@ namespace AB.UsersGroups.Manager
 
 
         #region filters
-        
+
         private void UnsetFilter()
         {
             IsBindingSourceLoading = true;
@@ -386,7 +385,7 @@ namespace AB.UsersGroups.Manager
         }
 
         #endregion
-        
+
 
         #region tabUsers2groups
 
@@ -409,8 +408,8 @@ namespace AB.UsersGroups.Manager
                 {
                     users_id = r.users_id,
                     groups_id = r.groups_id,
-                    username = usergroupsmodel.Users.List(q => q.users_id == r.users_id).FirstOrDefault().users_username,
-                    groupname = usergroupsmodel.Groups.List(q => q.groups_id == r.groups_id).FirstOrDefault().groups_name
+                    username = usergroupsmodel.Users.FirstOrDefault(q => q.users_id == r.users_id).users_username,
+                    groupname = usergroupsmodel.Groups.FirstOrDefault(q => q.groups_id == r.groups_id).groups_name
                 }).ToList();
 
             ret = ABDataTableUtils.ToDataTable<VUsers2groups>(vUsers2groups);

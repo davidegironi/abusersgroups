@@ -1,8 +1,5 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
+﻿using AB.UsersGroups.Model.Entity;
 using NUnit.Framework;
-using AB.UsersGroups.Model.Entity;
 
 namespace AB.UsersGroups.Model.Test
 {
@@ -77,13 +74,13 @@ namespace AB.UsersGroups.Model.Test
 
             Assert.IsFalse(usersgroupsmodel.UsersExtraAttributes.CanUpdate(usersextraattributes2));
 
-            usersextraattributes2 = usersgroupsmodel.UsersExtraAttributes.List(r => r.usersextraattributes_key == key2).FirstOrDefault();
+            usersextraattributes2 = usersgroupsmodel.UsersExtraAttributes.FirstOrDefault(r => r.usersextraattributes_key == key2);
 
             usersgroupsmodel.UsersExtraAttributes.Remove(usersextraattributes);
             usersgroupsmodel.UsersExtraAttributes.Remove(usersextraattributes2);
 
             usersgroupsmodel.Users.Remove(users);
         }
-        
+
     }
 }

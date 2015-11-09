@@ -1,8 +1,5 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
+﻿using AB.UsersGroups.Model.Entity;
 using NUnit.Framework;
-using AB.UsersGroups.Model.Entity;
 
 namespace AB.UsersGroups.Model.Test
 {
@@ -65,7 +62,7 @@ namespace AB.UsersGroups.Model.Test
             ugp_users users = new ugp_users();
             users.users_username = users_username;
             users.users_displayname = users_displayname;
-            
+
             usersgroupsmodel.Users.Add(users);
 
             string users_username2 = GetRandomString(8);
@@ -79,12 +76,12 @@ namespace AB.UsersGroups.Model.Test
 
             users2.users_username = users_username;
             Assert.IsFalse(usersgroupsmodel.Users.CanUpdate(users2));
-            users2 = usersgroupsmodel.Users.List(r => r.users_username == users_username2).FirstOrDefault();
+            users2 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == users_username2);
 
             usersgroupsmodel.Users.Remove(users);
             usersgroupsmodel.Users.Remove(users2);
         }
-        
+
         [Test]
         public void Users_CanRemove1()
         {
@@ -106,7 +103,7 @@ namespace AB.UsersGroups.Model.Test
             usersextraattributes.users_id = users.users_id;
             usersextraattributes.usersextraattributes_key = key;
             usersextraattributes.usersextraattributes_value = value;
-            
+
             usersgroupsmodel.UsersExtraAttributes.Add(usersextraattributes);
 
             Assert.IsFalse(usersgroupsmodel.Users.CanRemove(users));
@@ -130,6 +127,6 @@ namespace AB.UsersGroups.Model.Test
 
             usersgroupsmodel.Users.Remove(users);
         }
-        
+
     }
 }

@@ -67,7 +67,7 @@ namespace AB.UsersGroups.Model
 
                 if (ret)
                 {
-                    if (List(r => r.users_username == item.users_username).Count() > 0)
+                    if (Any(r => r.users_username == item.users_username))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "User already inserted." }).ToArray();
@@ -131,7 +131,7 @@ namespace AB.UsersGroups.Model
 
                 if (ret)
                 {
-                    if (List(r => r.users_id != item.users_id && r.users_username == item.users_username).Count() > 0)
+                    if (Any(r => r.users_id != item.users_id && r.users_username == item.users_username))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "User already inserted." }).ToArray();

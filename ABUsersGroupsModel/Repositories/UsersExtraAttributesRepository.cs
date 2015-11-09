@@ -49,7 +49,7 @@ namespace AB.UsersGroups.Model
 
                 if (ret)
                 {
-                    if (List(r => r.usersextraattributes_key == item.usersextraattributes_key && r.users_id == item.users_id).Count() > 0)
+                    if (Any(r => r.usersextraattributes_key == item.usersextraattributes_key && r.users_id == item.users_id))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Key already inserted." }).ToArray();
@@ -96,7 +96,7 @@ namespace AB.UsersGroups.Model
 
                 if (ret)
                 {
-                    if (List(r => r.usersextraattributes_id != item.usersextraattributes_id && r.usersextraattributes_key == item.usersextraattributes_key && r.users_id == item.users_id).Count() > 0)
+                    if (Any(r => r.usersextraattributes_id != item.usersextraattributes_id && r.usersextraattributes_key == item.usersextraattributes_key && r.users_id == item.users_id))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Key already inserted." }).ToArray();
