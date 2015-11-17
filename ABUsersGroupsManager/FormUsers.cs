@@ -66,8 +66,8 @@ namespace AB.UsersGroups.Manager
                 PanelActions = panel_tabHome_actions,
                 PanelUpdates = panel_tabHome_updates,
 
-                BindingSourceList = vUsersBindingSource,
-                GetDataSourceList = GetDataSource_main,
+                ParentBindingSourceList = vUsersBindingSource,
+                GetParentDataSourceList = GetDataSource_main,
 
                 BindingSourceEdit = ugp_usersBindingSource,
                 GetDataSourceEdit = GetDataSourceEdit_tabHome,
