@@ -76,10 +76,9 @@ namespace AB.UsersGroups.Model.Test
 
             users2.users_username = users_username;
             Assert.IsFalse(usersgroupsmodel.Users.CanUpdate(users2));
-            users2 = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == users_username2);
 
-            usersgroupsmodel.Users.Remove(users);
-            usersgroupsmodel.Users.Remove(users2);
+            usersgroupsmodel.Users.Remove(usersgroupsmodel.Users.Find(users.users_id));
+            usersgroupsmodel.Users.Remove(usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == users_username2));
         }
 
         [Test]
@@ -125,7 +124,7 @@ namespace AB.UsersGroups.Model.Test
 
             usersgroupsmodel.Users2Groups.Remove(users2groups);
 
-            usersgroupsmodel.Users.Remove(users);
+            usersgroupsmodel.Users.Remove(usersgroupsmodel.Users.Find(users.users_id));
         }
 
     }

@@ -1,8 +1,5 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
+﻿using AB.UsersGroups.Model.Entity;
 using NUnit.Framework;
-using AB.UsersGroups.Model.Entity;
 
 namespace AB.UsersGroups.Model.Test
 {
@@ -46,7 +43,7 @@ namespace AB.UsersGroups.Model.Test
             usersgroupsmodel.Groups.Add(groups);
 
             Assert.IsFalse(usersgroupsmodel.Groups.CanAdd(groups));
-            
+
             usersgroupsmodel.Groups.Remove(groups);
         }
 
@@ -69,10 +66,10 @@ namespace AB.UsersGroups.Model.Test
             groups2.groups_name = groups_name;
             Assert.IsFalse(usersgroupsmodel.Groups.CanUpdate(groups2));
 
-            usersgroupsmodel.Groups.Remove(groups);
-            usersgroupsmodel.Groups.Remove(groups2);
+            usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups.groups_id));
+            usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups2.groups_id));
         }
-        
+
         [Test]
         public void Groups_CanRemove1()
         {
@@ -110,11 +107,11 @@ namespace AB.UsersGroups.Model.Test
 
             Assert.IsTrue(usersgroupsmodel.Groups.CanRemove(groups));
 
-            usersgroupsmodel.Users.Remove(users);
+            usersgroupsmodel.Users.Remove(usersgroupsmodel.Users.Find(users.users_id));
 
-            Assert.DoesNotThrow(() => usersgroupsmodel.Groups.Remove(groups));
-            usersgroupsmodel.Groups.Remove(groups2);
+            Assert.DoesNotThrow(() => usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups.groups_id)));
+            usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups2.groups_id));
         }
-                
+
     }
 }

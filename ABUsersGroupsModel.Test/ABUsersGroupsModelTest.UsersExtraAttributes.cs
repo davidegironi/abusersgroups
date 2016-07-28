@@ -74,12 +74,10 @@ namespace AB.UsersGroups.Model.Test
 
             Assert.IsFalse(usersgroupsmodel.UsersExtraAttributes.CanUpdate(usersextraattributes2));
 
-            usersextraattributes2 = usersgroupsmodel.UsersExtraAttributes.FirstOrDefault(r => r.usersextraattributes_key == key2);
+            usersgroupsmodel.UsersExtraAttributes.Remove(usersgroupsmodel.UsersExtraAttributes.Find(usersextraattributes.usersextraattributes_id));
+            usersgroupsmodel.UsersExtraAttributes.Remove(usersgroupsmodel.UsersExtraAttributes.FirstOrDefault(r => r.usersextraattributes_key == key2));
 
-            usersgroupsmodel.UsersExtraAttributes.Remove(usersextraattributes);
-            usersgroupsmodel.UsersExtraAttributes.Remove(usersextraattributes2);
-
-            usersgroupsmodel.Users.Remove(users);
+            usersgroupsmodel.Users.Remove(usersgroupsmodel.Users.Find(users.users_id));
         }
 
     }

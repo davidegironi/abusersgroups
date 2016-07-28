@@ -1,8 +1,5 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
+﻿using AB.UsersGroups.Model.Entity;
 using NUnit.Framework;
-using AB.UsersGroups.Model.Entity;
 
 namespace AB.UsersGroups.Model.Test
 {
@@ -34,10 +31,10 @@ namespace AB.UsersGroups.Model.Test
 
             Assert.IsFalse(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups));
 
-            usersgroupsmodel.Groups2Groups.Remove(groups2groups);
+            usersgroupsmodel.Groups2Groups.Remove(usersgroupsmodel.Groups2Groups.FirstOrDefault(r => r.groups_id == groups_id && r.groups_id_members == groups_id2));
 
-            usersgroupsmodel.Groups.Remove(groups);
-            usersgroupsmodel.Groups.Remove(groups2);
+            usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups.groups_id));
+            usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups2.groups_id));
         }
 
         [Test]
@@ -82,12 +79,12 @@ namespace AB.UsersGroups.Model.Test
 
             Assert.IsFalse(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups3));
 
-            usersgroupsmodel.Groups2Groups.Remove(groups2groups);
-            usersgroupsmodel.Groups2Groups.Remove(groups2groups2);
+            usersgroupsmodel.Groups2Groups.Remove(usersgroupsmodel.Groups2Groups.FirstOrDefault(r => r.groups_id == groups_id && r.groups_id_members == groups_id2));
+            usersgroupsmodel.Groups2Groups.Remove(usersgroupsmodel.Groups2Groups.FirstOrDefault(r => r.groups_id == groups_id2 && r.groups_id_members == groups_id3));
 
-            usersgroupsmodel.Groups.Remove(groups);
-            usersgroupsmodel.Groups.Remove(groups2);
-            usersgroupsmodel.Groups.Remove(groups3);
+            usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups.groups_id));
+            usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups2.groups_id));
+            usersgroupsmodel.Groups.Remove(usersgroupsmodel.Groups.Find(groups3.groups_id));
         }
 
         [Test]
@@ -104,7 +101,7 @@ namespace AB.UsersGroups.Model.Test
             groups2.groups_name = groups_name2;
             usersgroupsmodel.Groups.Add(groups2);
             int groups_id2 = groups2.groups_id;
-            
+
             ugp_groups2groups groups2groups = new ugp_groups2groups();
             groups2groups.groups_id = groups_id;
             groups2groups.groups_id_members = groups_id2;

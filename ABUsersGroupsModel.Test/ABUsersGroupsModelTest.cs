@@ -1,8 +1,6 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
-using NUnit.Framework;
-using AB.UsersGroups.Model.Entity;
+﻿using NUnit.Framework;
+using System;
+using System.Threading;
 
 namespace AB.UsersGroups.Model.Test
 {
@@ -15,9 +13,10 @@ namespace AB.UsersGroups.Model.Test
         {
             usersgroupsmodel = new ABUsersGroupsModel(false);
         }
-        
+
         private string GetRandomString(int length)
         {
+            Thread.Sleep(1);
             string ret = "";
 
             string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
