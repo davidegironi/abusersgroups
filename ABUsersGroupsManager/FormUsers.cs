@@ -15,6 +15,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
+using Zuby.ADGV;
 
 namespace AB.UsersGroups.Manager
 {
@@ -38,13 +39,9 @@ namespace AB.UsersGroups.Manager
 
         protected override void InitializeTabElements()
         {
-            //set sort on View bindingSource
-            vUsersBindingSource.Sort = "username";
-            vUsersextraattributesBindingSource.Sort = "key";
-            vUsers2groupsBindingSource.Sort = "groupname";
-
             //set Readonly OnSetEditingMode for Controls
             DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(DataGridView));
+            DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(AdvancedDataGridView));
 
             //set Main BindingSource
             BindingSourceMain = vUsersBindingSource;
@@ -166,6 +163,11 @@ namespace AB.UsersGroups.Manager
 
         private void FormUsers_Load(object sender, EventArgs e)
         {
+            //set main sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[1]);
+            IsBindingSourceLoading = false;
+
             ReloadComboboxes();
 
             ReloadView();
@@ -173,6 +175,14 @@ namespace AB.UsersGroups.Manager
 
         private object GetDataSource_main()
         {
+            //set sub sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_tabExtraattributes_main.CleanFilterAndSort();
+            advancedDataGridView_tabExtraattributes_main.SortASC(advancedDataGridView_tabExtraattributes_main.Columns[1]);
+            advancedDataGridView_tabUsers2groups_main.CleanFilterAndSort();
+            advancedDataGridView_tabUsers2groups_main.SortASC(advancedDataGridView_tabUsers2groups_main.Columns[1]);
+            IsBindingSourceLoading = false;
+
             IEnumerable<VUsers> vUsers =
                 usergroupsmodel.Users.List().Select(
                 r => new VUsers
@@ -183,6 +193,26 @@ namespace AB.UsersGroups.Manager
                 }).ToList();
 
             return ABDataTableUtils.ToDataTable<VUsers>(vUsers);
+        }
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vUsersBindingSource.Filter = advancedDataGridView_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vUsersBindingSource.Sort = advancedDataGridView_main.SortString;
         }
 
         private void ReloadComboboxes()
@@ -201,60 +231,7 @@ namespace AB.UsersGroups.Manager
 
             comboBox_tabUsers2groups_groups.SelectedIndex = -1;
         }
-
-
-        #region filters
-
-        private void UnsetFilter()
-        {
-            IsBindingSourceLoading = true;
-            textBox_filter_users_id.Text = "";
-            textBox_filter_displayname.Text = "";
-            IsBindingSourceLoading = false;
-            SetFilter();
-        }
-
-        private void SetFilter()
-        {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_users_id.Text.CompareTo(string.Empty) != 0)
-                {
-                    try
-                    {
-                        int users_idf = Convert.ToInt32(textBox_filter_users_id.Text);
-                        if (filter_s.CompareTo(string.Empty) != 0)
-                            filter_s += " AND ";
-                        filter_s +=
-                                "users_id = " + users_idf;
-                    }
-                    catch { }
-                }
-                if (textBox_filter_displayname.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "displayname LIKE '%" + textBox_filter_displayname.Text + "%'";
-                }
-                vUsersBindingSource.Filter = filter_s;
-            }
-            catch { }
-        }
-
-        private void textBox_filter_users_id_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_displayname_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        #endregion
-
+                
 
         #region tabHome
 
@@ -302,6 +279,26 @@ namespace AB.UsersGroups.Manager
 
 
         #region tabExtraattributes
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabExtraattributes_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vUsersextraattributesBindingSource.Filter = advancedDataGridView_tabExtraattributes_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabExtraattributes_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vUsersextraattributesBindingSource.Sort = advancedDataGridView_tabExtraattributes_main.SortString;
+        }
 
         private object GetDataSourceList_tabExtraattributes()
         {
@@ -388,6 +385,26 @@ namespace AB.UsersGroups.Manager
 
 
         #region tabUsers2groups
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabUsers2groups_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vUsers2groupsBindingSource.Filter = advancedDataGridView_tabUsers2groups_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabUsers2groups_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vUsers2groupsBindingSource.Sort = advancedDataGridView_tabUsers2groups_main.SortString;
+        }
 
         private object GetDataSourceList_tabUsers2groups()
         {
