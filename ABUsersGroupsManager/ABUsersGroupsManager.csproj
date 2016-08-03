@@ -124,6 +124,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\ComboBoxHelper.cs" />
     <Compile Include="Objects\View\VGroups2groups.cs" />
     <Compile Include="Objects\View\VUsers2groups.cs" />
     <Compile Include="Objects\View\VUsersextraattributes.cs" />

@@ -10,6 +10,7 @@ using AB.UI.GHF;
 using AB.UsersGroups.Manager.Objects.View;
 using AB.UsersGroups.Model;
 using AB.UsersGroups.Model.Entity;
+using AB.Utils.UI.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -203,21 +204,11 @@ namespace AB.UsersGroups.Manager
             return ABDataTableUtils.ToDataTable<VGroups>(vGroups);
         }
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             vGroupsBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
             vGroupsBindingSource.Sort = advancedDataGridView_main.SortString;
@@ -243,6 +234,11 @@ namespace AB.UsersGroups.Manager
             comboBox_tabUsers2groups_users.SelectedIndex = -1;
         }
 
+        private void button_filters_reload_Click(object sender, EventArgs e)
+        {
+            ReloadView();
+        }
+
         private void vGroupsBindingSource_CurrentChanged(object sender, EventArgs e)
         {
             if (IsBindingSourceLoading)
@@ -252,7 +248,7 @@ namespace AB.UsersGroups.Manager
             comboBox_tabGroups2groups_groups.SelectedIndex = -1;
             comboBox_tabUsers2groups_users.SelectedIndex = -1;
         }
-        
+
 
         #region tabHome
 
@@ -307,21 +303,11 @@ namespace AB.UsersGroups.Manager
 
         #region tabGroups2groups
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabGroups2groups_main_FilterStringChanged(object sender, EventArgs e)
         {
             vGroups2groupsBindingSource.Filter = advancedDataGridView_tabGroups2groups_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabGroups2groups_main_SortStringChanged(object sender, EventArgs e)
         {
             vGroups2groupsBindingSource.Sort = advancedDataGridView_tabGroups2groups_main.SortString;
@@ -396,26 +382,21 @@ namespace AB.UsersGroups.Manager
             ABUIGHFData.Remove<ugp_groups2groups, ABUsersGroupsModel>(usergroupsmodel.Groups2Groups, item);
         }
 
+        private void comboBox_tabUsers2groups_groupsmove_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            ComboBoxHelper.AutoCompleteOnKeyPress((ComboBox)sender, e);
+        }
+
         #endregion
 
 
         #region tabUsers2groups
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabUsers2groups_main_FilterStringChanged(object sender, EventArgs e)
         {
             vUsers2groupsBindingSource.Filter = advancedDataGridView_tabUsers2groups_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabUsers2groups_main_SortStringChanged(object sender, EventArgs e)
         {
             vUsers2groupsBindingSource.Sort = advancedDataGridView_tabUsers2groups_main.SortString;
@@ -594,6 +575,11 @@ namespace AB.UsersGroups.Manager
             ABUIGHFData.Add<ugp_users2groups, ABUsersGroupsModel>(usergroupsmodel.Users2Groups, item);
         }
 
+        private void comboBox_tabUsers2groups_users_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            ComboBoxHelper.AutoCompleteOnKeyPress((ComboBox)sender, e);
+        }
+
         private void Remove_tabUsers2groups(object item)
         {
             ABUIGHFData.Remove<ugp_users2groups, ABUsersGroupsModel>(usergroupsmodel.Users2Groups, item);
@@ -604,21 +590,11 @@ namespace AB.UsersGroups.Manager
 
         #region tabGroups2groups2
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void aadvancedDataGridView_tabGroups2groups2_main_FilterStringChanged(object sender, EventArgs e)
         {
             vGroups2groups2BindingSource.Filter = advancedDataGridView_tabGroups2groups2_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabGroups2groups2_main_SortStringChanged(object sender, EventArgs e)
         {
             vGroups2groups2BindingSource.Sort = advancedDataGridView_tabGroups2groups2_main.SortString;
@@ -649,6 +625,11 @@ namespace AB.UsersGroups.Manager
             ret = ABDataTableUtils.ToDataTable<VGroups2groups>(vGroups2groups);
 
             return ret;
+        }
+
+        private void comboBox_tabGroups2groups_groups_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            ComboBoxHelper.AutoCompleteOnKeyPress((ComboBox)sender, e);
         }
 
         #endregion

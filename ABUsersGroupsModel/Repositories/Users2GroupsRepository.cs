@@ -5,10 +5,9 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System.Linq;
-using System.Collections.Generic;
 using AB.Data.Model;
 using AB.UsersGroups.Model.Entity;
+using System.Linq;
 
 namespace AB.UsersGroups.Model
 {

@@ -5,11 +5,6 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
 namespace AB.UsersGroups.Manager.Objects.View
 {
     class VGroups

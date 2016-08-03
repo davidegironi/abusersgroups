@@ -5,10 +5,10 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System.Linq;
-using System.Collections.Generic;
 using AB.Data.Model;
 using AB.UsersGroups.Model.Entity;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace AB.UsersGroups.Model
 {
@@ -67,7 +67,7 @@ namespace AB.UsersGroups.Model
 
             return ret;
         }
-        
+
 
         /// <summary>
         /// Update for Groups2Groups is disabled
@@ -90,12 +90,12 @@ namespace AB.UsersGroups.Model
         /// <returns></returns>
         private bool CheckCircularGroups2Groups(ref List<int> _groups_idL, int _groups_id, int _groups_id_members)
         {
-            foreach(ugp_groups2groups groups2groups in List(r => r.groups_id_members == _groups_id))
+            foreach (ugp_groups2groups groups2groups in List(r => r.groups_id_members == _groups_id))
             {
-                if(!_groups_idL.Contains(groups2groups.groups_id))
+                if (!_groups_idL.Contains(groups2groups.groups_id))
                     _groups_idL.Add(groups2groups.groups_id);
                 //check if is recursive calling
-                if(_groups_idL.Contains(_groups_id_members))
+                if (_groups_idL.Contains(_groups_id_members))
                     return true;
                 //check parent groups
                 if (CheckCircularGroups2Groups(ref _groups_idL, groups2groups.groups_id, _groups_id_members))

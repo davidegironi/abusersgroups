@@ -5,9 +5,8 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.IO;
 using AB.UI.GHF;
+using System;
 
 namespace AB.UsersGroups.Manager
 {
