@@ -249,6 +249,36 @@ namespace AB.UsersGroups.Manager
             comboBox_tabUsers2groups_users.SelectedIndex = -1;
         }
 
+        private void UnsetFilter()
+        {
+            IsBindingSourceLoading = true;
+            textBox_filter_name.Text = "";
+            IsBindingSourceLoading = false;
+            SetFilter();
+        }
+
+        private void SetFilter()
+        {
+            try
+            {
+                string filter_s = string.Empty;
+                if (textBox_filter_name.Text.CompareTo(string.Empty) != 0)
+                {
+                    if (filter_s.CompareTo(string.Empty) != 0)
+                        filter_s += " AND ";
+                    filter_s +=
+                            "name LIKE '%" + textBox_filter_name.Text + "%'";
+                }
+                vGroupsBindingSource.Filter = filter_s;
+            }
+            catch { }
+        }
+
+        private void textBox_filter_name_TextChanged(object sender, EventArgs e)
+        {
+            SetFilter();
+        }
+
 
         #region tabHome
 
@@ -590,7 +620,7 @@ namespace AB.UsersGroups.Manager
 
         #region tabGroups2groups2
 
-        private void aadvancedDataGridView_tabGroups2groups2_main_FilterStringChanged(object sender, EventArgs e)
+        private void advancedDataGridView_tabGroups2groups2_main_FilterStringChanged(object sender, EventArgs e)
         {
             vGroups2groups2BindingSource.Filter = advancedDataGridView_tabGroups2groups2_main.FilterString;
         }

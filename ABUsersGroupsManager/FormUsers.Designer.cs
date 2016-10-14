@@ -71,6 +71,9 @@
             this.button_tabExtraattributes_delete = new System.Windows.Forms.Button();
             this.panel_tabExtraattributes_list = new System.Windows.Forms.Panel();
             this.advancedDataGridView_tabExtraattributes_main = new Zuby.ADGV.AdvancedDataGridView();
+            this.usersextraattributesidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.keyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.valueDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vUsersextraattributesBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tabPage_tabUsers2groups = new System.Windows.Forms.TabPage();
             this.panel_tabUsers2groups_actions = new System.Windows.Forms.Panel();
@@ -79,21 +82,19 @@
             this.button_tabUsers2groups_remove = new System.Windows.Forms.Button();
             this.panel_tabUsers2groups_list = new System.Windows.Forms.Panel();
             this.advancedDataGridView_tabUsers2groups_main = new Zuby.ADGV.AdvancedDataGridView();
+            this.groupsidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.groupnameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vUsers2groupsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel_filters = new System.Windows.Forms.Panel();
+            this.textBox_filter_name = new System.Windows.Forms.TextBox();
             this.button_filters_reload = new System.Windows.Forms.Button();
             this.panel_list = new System.Windows.Forms.Panel();
             this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
-            this.vUsersBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.ugp_users2groupsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.usersidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.usernameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.displaynameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.usersextraattributesidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.keyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.valueDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.groupsidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.groupnameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.vUsersBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.ugp_users2groupsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             users_idLabel = new System.Windows.Forms.Label();
             users_displaynameLabel = new System.Windows.Forms.Label();
             usersextraattributes_idLabel = new System.Windows.Forms.Label();
@@ -478,6 +479,35 @@
             this.advancedDataGridView_tabExtraattributes_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabExtraattributes_main_SortStringChanged);
             this.advancedDataGridView_tabExtraattributes_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabExtraattributes_main_FilterStringChanged);
             // 
+            // usersextraattributesidDataGridViewTextBoxColumn
+            // 
+            this.usersextraattributesidDataGridViewTextBoxColumn.DataPropertyName = "usersextraattributes_id";
+            this.usersextraattributesidDataGridViewTextBoxColumn.HeaderText = "Id";
+            this.usersextraattributesidDataGridViewTextBoxColumn.MinimumWidth = 22;
+            this.usersextraattributesidDataGridViewTextBoxColumn.Name = "usersextraattributesidDataGridViewTextBoxColumn";
+            this.usersextraattributesidDataGridViewTextBoxColumn.ReadOnly = true;
+            this.usersextraattributesidDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            this.usersextraattributesidDataGridViewTextBoxColumn.Width = 60;
+            // 
+            // keyDataGridViewTextBoxColumn
+            // 
+            this.keyDataGridViewTextBoxColumn.DataPropertyName = "key";
+            this.keyDataGridViewTextBoxColumn.HeaderText = "Key";
+            this.keyDataGridViewTextBoxColumn.MinimumWidth = 22;
+            this.keyDataGridViewTextBoxColumn.Name = "keyDataGridViewTextBoxColumn";
+            this.keyDataGridViewTextBoxColumn.ReadOnly = true;
+            this.keyDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            // 
+            // valueDataGridViewTextBoxColumn
+            // 
+            this.valueDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.valueDataGridViewTextBoxColumn.DataPropertyName = "value";
+            this.valueDataGridViewTextBoxColumn.HeaderText = "Value";
+            this.valueDataGridViewTextBoxColumn.MinimumWidth = 22;
+            this.valueDataGridViewTextBoxColumn.Name = "valueDataGridViewTextBoxColumn";
+            this.valueDataGridViewTextBoxColumn.ReadOnly = true;
+            this.valueDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            // 
             // vUsersextraattributesBindingSource
             // 
             this.vUsersextraattributesBindingSource.DataSource = typeof(AB.UsersGroups.Manager.Objects.View.VUsersextraattributes);
@@ -576,18 +606,47 @@
             this.advancedDataGridView_tabUsers2groups_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabUsers2groups_main_SortStringChanged);
             this.advancedDataGridView_tabUsers2groups_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabUsers2groups_main_FilterStringChanged);
             // 
+            // groupsidDataGridViewTextBoxColumn
+            // 
+            this.groupsidDataGridViewTextBoxColumn.DataPropertyName = "groups_id";
+            this.groupsidDataGridViewTextBoxColumn.HeaderText = "Id";
+            this.groupsidDataGridViewTextBoxColumn.MinimumWidth = 22;
+            this.groupsidDataGridViewTextBoxColumn.Name = "groupsidDataGridViewTextBoxColumn";
+            this.groupsidDataGridViewTextBoxColumn.ReadOnly = true;
+            this.groupsidDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            this.groupsidDataGridViewTextBoxColumn.Width = 60;
+            // 
+            // groupnameDataGridViewTextBoxColumn
+            // 
+            this.groupnameDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.groupnameDataGridViewTextBoxColumn.DataPropertyName = "groupname";
+            this.groupnameDataGridViewTextBoxColumn.HeaderText = "Group";
+            this.groupnameDataGridViewTextBoxColumn.MinimumWidth = 22;
+            this.groupnameDataGridViewTextBoxColumn.Name = "groupnameDataGridViewTextBoxColumn";
+            this.groupnameDataGridViewTextBoxColumn.ReadOnly = true;
+            this.groupnameDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            // 
             // vUsers2groupsBindingSource
             // 
             this.vUsers2groupsBindingSource.DataSource = typeof(AB.UsersGroups.Manager.Objects.View.VUsers2groups);
             // 
             // panel_filters
             // 
+            this.panel_filters.Controls.Add(this.textBox_filter_name);
             this.panel_filters.Controls.Add(this.button_filters_reload);
             this.panel_filters.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel_filters.Location = new System.Drawing.Point(0, 0);
             this.panel_filters.Name = "panel_filters";
-            this.panel_filters.Size = new System.Drawing.Size(334, 40);
+            this.panel_filters.Size = new System.Drawing.Size(334, 64);
             this.panel_filters.TabIndex = 0;
+            // 
+            // textBox_filter_name
+            // 
+            this.textBox_filter_name.Location = new System.Drawing.Point(61, 40);
+            this.textBox_filter_name.Name = "textBox_filter_name";
+            this.textBox_filter_name.Size = new System.Drawing.Size(200, 20);
+            this.textBox_filter_name.TabIndex = 2;
+            this.textBox_filter_name.TextChanged += new System.EventHandler(this.textBox_filter_name_TextChanged);
             // 
             // button_filters_reload
             // 
@@ -603,9 +662,9 @@
             // 
             this.panel_list.Controls.Add(this.advancedDataGridView_main);
             this.panel_list.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel_list.Location = new System.Drawing.Point(0, 40);
+            this.panel_list.Location = new System.Drawing.Point(0, 64);
             this.panel_list.Name = "panel_list";
-            this.panel_list.Size = new System.Drawing.Size(334, 472);
+            this.panel_list.Size = new System.Drawing.Size(334, 448);
             this.panel_list.TabIndex = 2;
             // 
             // advancedDataGridView_main
@@ -638,19 +697,10 @@
             this.advancedDataGridView_main.ReadOnly = true;
             this.advancedDataGridView_main.RowHeadersVisible = false;
             this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.advancedDataGridView_main.Size = new System.Drawing.Size(334, 472);
+            this.advancedDataGridView_main.Size = new System.Drawing.Size(334, 448);
             this.advancedDataGridView_main.TabIndex = 14;
             this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
             this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
-            // 
-            // vUsersBindingSource
-            // 
-            this.vUsersBindingSource.DataSource = typeof(AB.UsersGroups.Manager.Objects.View.VUsers);
-            this.vUsersBindingSource.CurrentChanged += new System.EventHandler(this.vUsersBindingSource_CurrentChanged);
-            // 
-            // ugp_users2groupsBindingSource
-            // 
-            this.ugp_users2groupsBindingSource.DataSource = typeof(AB.UsersGroups.Model.Entity.ugp_users2groups);
             // 
             // usersidDataGridViewTextBoxColumn
             // 
@@ -681,54 +731,14 @@
             this.displaynameDataGridViewTextBoxColumn.ReadOnly = true;
             this.displaynameDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             // 
-            // usersextraattributesidDataGridViewTextBoxColumn
+            // vUsersBindingSource
             // 
-            this.usersextraattributesidDataGridViewTextBoxColumn.DataPropertyName = "usersextraattributes_id";
-            this.usersextraattributesidDataGridViewTextBoxColumn.HeaderText = "Id";
-            this.usersextraattributesidDataGridViewTextBoxColumn.MinimumWidth = 22;
-            this.usersextraattributesidDataGridViewTextBoxColumn.Name = "usersextraattributesidDataGridViewTextBoxColumn";
-            this.usersextraattributesidDataGridViewTextBoxColumn.ReadOnly = true;
-            this.usersextraattributesidDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
-            this.usersextraattributesidDataGridViewTextBoxColumn.Width = 60;
+            this.vUsersBindingSource.DataSource = typeof(AB.UsersGroups.Manager.Objects.View.VUsers);
+            this.vUsersBindingSource.CurrentChanged += new System.EventHandler(this.vUsersBindingSource_CurrentChanged);
             // 
-            // keyDataGridViewTextBoxColumn
+            // ugp_users2groupsBindingSource
             // 
-            this.keyDataGridViewTextBoxColumn.DataPropertyName = "key";
-            this.keyDataGridViewTextBoxColumn.HeaderText = "Key";
-            this.keyDataGridViewTextBoxColumn.MinimumWidth = 22;
-            this.keyDataGridViewTextBoxColumn.Name = "keyDataGridViewTextBoxColumn";
-            this.keyDataGridViewTextBoxColumn.ReadOnly = true;
-            this.keyDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
-            // 
-            // valueDataGridViewTextBoxColumn
-            // 
-            this.valueDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.valueDataGridViewTextBoxColumn.DataPropertyName = "value";
-            this.valueDataGridViewTextBoxColumn.HeaderText = "Value";
-            this.valueDataGridViewTextBoxColumn.MinimumWidth = 22;
-            this.valueDataGridViewTextBoxColumn.Name = "valueDataGridViewTextBoxColumn";
-            this.valueDataGridViewTextBoxColumn.ReadOnly = true;
-            this.valueDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
-            // 
-            // groupsidDataGridViewTextBoxColumn
-            // 
-            this.groupsidDataGridViewTextBoxColumn.DataPropertyName = "groups_id";
-            this.groupsidDataGridViewTextBoxColumn.HeaderText = "Id";
-            this.groupsidDataGridViewTextBoxColumn.MinimumWidth = 22;
-            this.groupsidDataGridViewTextBoxColumn.Name = "groupsidDataGridViewTextBoxColumn";
-            this.groupsidDataGridViewTextBoxColumn.ReadOnly = true;
-            this.groupsidDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
-            this.groupsidDataGridViewTextBoxColumn.Width = 60;
-            // 
-            // groupnameDataGridViewTextBoxColumn
-            // 
-            this.groupnameDataGridViewTextBoxColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.groupnameDataGridViewTextBoxColumn.DataPropertyName = "groupname";
-            this.groupnameDataGridViewTextBoxColumn.HeaderText = "Group";
-            this.groupnameDataGridViewTextBoxColumn.MinimumWidth = 22;
-            this.groupnameDataGridViewTextBoxColumn.Name = "groupnameDataGridViewTextBoxColumn";
-            this.groupnameDataGridViewTextBoxColumn.ReadOnly = true;
-            this.groupnameDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            this.ugp_users2groupsBindingSource.DataSource = typeof(AB.UsersGroups.Model.Entity.ugp_users2groups);
             // 
             // FormUsers
             // 
@@ -766,6 +776,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_tabUsers2groups_main)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.vUsers2groupsBindingSource)).EndInit();
             this.panel_filters.ResumeLayout(false);
+            this.panel_filters.PerformLayout();
             this.panel_list.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.vUsersBindingSource)).EndInit();
@@ -827,5 +838,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn usersidDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn usernameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn displaynameDataGridViewTextBoxColumn;
+        private System.Windows.Forms.TextBox textBox_filter_name;
     }
 }
