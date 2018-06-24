@@ -196,16 +196,6 @@ namespace AB.UsersGroups.Manager
             return ABDataTableUtils.ToDataTable<VUsers>(vUsers);
         }
 
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vUsersBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vUsersBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
         private void ReloadComboboxes()
         {
             //load groups combobox
@@ -228,34 +218,16 @@ namespace AB.UsersGroups.Manager
             comboBox_tabUsers2groups_groups.SelectedIndex = -1;
         }
 
-        private void UnsetFilter()
+        private void advancedDataGridView_main_FilterStringChanged(object sender, AdvancedDataGridView.FilterEventArgs e)
         {
-            IsBindingSourceLoading = true;
-            textBox_filter_name.Text = "";
-            IsBindingSourceLoading = false;
-            SetFilter();
-        }
-
-        private void SetFilter()
-        {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_name.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "(displayname LIKE '%" + textBox_filter_name.Text + "%' OR username LIKE '%" + textBox_filter_name.Text + "%')";
-                }
-                vUsersBindingSource.Filter = filter_s;
-            }
-            catch { }
+            if (!String.IsNullOrEmpty(textBox_filter_name.Text))
+                if (!String.IsNullOrEmpty(textBox_filter_name.Text))
+                    e.FilterString += (!String.IsNullOrEmpty(e.FilterString) ? " AND " : "") + String.Format("(displayname LIKE '%{0}%' OR username LIKE '%{1}%')", textBox_filter_name.Text.Replace("'", "''"), textBox_filter_name.Text.Replace("'", "''"));
         }
 
         private void textBox_filter_name_TextChanged(object sender, EventArgs e)
         {
-            SetFilter();
+            advancedDataGridView_main.TriggerFilterStringChanged();
         }
 
 
@@ -305,16 +277,6 @@ namespace AB.UsersGroups.Manager
 
 
         #region tabExtraattributes
-
-        private void advancedDataGridView_tabExtraattributes_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vUsersextraattributesBindingSource.Filter = advancedDataGridView_tabExtraattributes_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabExtraattributes_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vUsersextraattributesBindingSource.Sort = advancedDataGridView_tabExtraattributes_main.SortString;
-        }
 
         private object GetDataSourceList_tabExtraattributes()
         {
@@ -402,16 +364,6 @@ namespace AB.UsersGroups.Manager
 
         #region tabUsers2groups
 
-        private void advancedDataGridView_tabUsers2groups_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vUsers2groupsBindingSource.Filter = advancedDataGridView_tabUsers2groups_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabUsers2groups_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vUsers2groupsBindingSource.Sort = advancedDataGridView_tabUsers2groups_main.SortString;
-        }
-
         private object GetDataSourceList_tabUsers2groups()
         {
             object ret = null;
@@ -488,6 +440,5 @@ namespace AB.UsersGroups.Manager
         }
 
         #endregion
-
     }
 }

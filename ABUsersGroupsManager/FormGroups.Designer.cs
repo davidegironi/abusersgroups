@@ -355,8 +355,6 @@
             this.advancedDataGridView_tabGroups2groups_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_tabGroups2groups_main.Size = new System.Drawing.Size(392, 150);
             this.advancedDataGridView_tabGroups2groups_main.TabIndex = 17;
-            this.advancedDataGridView_tabGroups2groups_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabGroups2groups_main_SortStringChanged);
-            this.advancedDataGridView_tabGroups2groups_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabGroups2groups_main_FilterStringChanged);
             // 
             // groupsidDataGridViewTextBoxColumn2
             // 
@@ -508,8 +506,6 @@
             this.advancedDataGridView_tabUsers2groups_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_tabUsers2groups_main.Size = new System.Drawing.Size(392, 150);
             this.advancedDataGridView_tabUsers2groups_main.TabIndex = 17;
-            this.advancedDataGridView_tabUsers2groups_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabUsers2groups_main_SortStringChanged);
-            this.advancedDataGridView_tabUsers2groups_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabUsers2groups_main_FilterStringChanged);
             // 
             // usersidDataGridViewTextBoxColumn
             // 
@@ -585,8 +581,6 @@
             this.advancedDataGridView_tabGroups2groups2_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_tabGroups2groups2_main.Size = new System.Drawing.Size(392, 150);
             this.advancedDataGridView_tabGroups2groups2_main.TabIndex = 17;
-            this.advancedDataGridView_tabGroups2groups2_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabGroups2groups2_main_SortStringChanged);
-            this.advancedDataGridView_tabGroups2groups2_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabGroups2groups2_main_FilterStringChanged);
             // 
             // groupsidDataGridViewTextBoxColumn1
             // 
@@ -680,8 +674,6 @@
             this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_main.Size = new System.Drawing.Size(334, 448);
             this.advancedDataGridView_main.TabIndex = 15;
-            this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
-            this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
             // groupsidDataGridViewTextBoxColumn
             // 

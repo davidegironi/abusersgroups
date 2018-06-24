@@ -204,16 +204,6 @@ namespace AB.UsersGroups.Manager
             return ABDataTableUtils.ToDataTable<VGroups>(vGroups);
         }
 
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vGroupsBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vGroupsBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
         private void ReloadComboboxes()
         {
             //load groups combobox
@@ -333,16 +323,6 @@ namespace AB.UsersGroups.Manager
 
         #region tabGroups2groups
 
-        private void advancedDataGridView_tabGroups2groups_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vGroups2groupsBindingSource.Filter = advancedDataGridView_tabGroups2groups_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabGroups2groups_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vGroups2groupsBindingSource.Sort = advancedDataGridView_tabGroups2groups_main.SortString;
-        }
-
         private object GetDataSourceList_tabGroups2groups()
         {
             object ret = null;
@@ -421,16 +401,6 @@ namespace AB.UsersGroups.Manager
 
 
         #region tabUsers2groups
-
-        private void advancedDataGridView_tabUsers2groups_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vUsers2groupsBindingSource.Filter = advancedDataGridView_tabUsers2groups_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabUsers2groups_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vUsers2groupsBindingSource.Sort = advancedDataGridView_tabUsers2groups_main.SortString;
-        }
 
         private object GetDataSourceList_tabUsers2groups()
         {
@@ -619,16 +589,6 @@ namespace AB.UsersGroups.Manager
 
 
         #region tabGroups2groups2
-
-        private void advancedDataGridView_tabGroups2groups2_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vGroups2groups2BindingSource.Filter = advancedDataGridView_tabGroups2groups2_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabGroups2groups2_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vGroups2groups2BindingSource.Sort = advancedDataGridView_tabGroups2groups2_main.SortString;
-        }
 
         private object GetDataSourceList_tabGroups2groups2()
         {
