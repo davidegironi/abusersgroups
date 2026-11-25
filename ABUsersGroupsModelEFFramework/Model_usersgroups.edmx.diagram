@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="6af9c15e998e440fa09953aebc408234" Name="Diagram1">
+      <Diagram DiagramId="82dd5c98c4d9465296468ea8134fac1d" Name="Diagram1">
         <EntityTypeShape EntityType="usersgroupsModel.ugp_groups" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
         <EntityTypeShape EntityType="usersgroupsModel.ugp_groups2groups" Width="1.5" PointX="3" PointY="3.75" IsExpanded="true" />
         <EntityTypeShape EntityType="usersgroupsModel.ugp_users" Width="1.5" PointX="0.75" PointY="7.5" IsExpanded="true" />

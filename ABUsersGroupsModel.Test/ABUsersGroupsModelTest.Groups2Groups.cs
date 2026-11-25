@@ -1,4 +1,8 @@
-﻿using AB.UsersGroups.Model.Entity;
+﻿#if NETFRAMEWORK
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 using NUnit.Framework;
 
 namespace AB.UsersGroups.Model.Test
@@ -25,11 +29,11 @@ namespace AB.UsersGroups.Model.Test
             groups2groups.groups_id = groups_id;
             groups2groups.groups_id_members = groups_id2;
 
-            Assert.IsTrue(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups));
+            Assert.That(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups), Is.EqualTo(true));
 
             usersgroupsmodel.Groups2Groups.Add(groups2groups);
 
-            Assert.IsFalse(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups));
+            Assert.That(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups), Is.EqualTo(false));
 
             usersgroupsmodel.Groups2Groups.Remove(usersgroupsmodel.Groups2Groups.FirstOrDefault(r => r.groups_id == groups_id && r.groups_id_members == groups_id2));
 
@@ -62,14 +66,14 @@ namespace AB.UsersGroups.Model.Test
             groups2groups.groups_id = groups_id;
             groups2groups.groups_id_members = groups_id2;
 
-            Assert.IsTrue(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups));
+            Assert.That(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups), Is.EqualTo(true));
             usersgroupsmodel.Groups2Groups.Add(groups2groups);
 
             ugp_groups2groups groups2groups2 = new ugp_groups2groups();
             groups2groups2.groups_id = groups_id2;
             groups2groups2.groups_id_members = groups_id3;
 
-            Assert.IsTrue(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups2));
+            Assert.That(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups2), Is.EqualTo(true));
             usersgroupsmodel.Groups2Groups.Add(groups2groups2);
 
             //check for cycle
@@ -77,7 +81,7 @@ namespace AB.UsersGroups.Model.Test
             groups2groups3.groups_id = groups_id3;
             groups2groups3.groups_id_members = groups_id2;
 
-            Assert.IsFalse(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups3));
+            Assert.That(usersgroupsmodel.Groups2Groups.CanAdd(groups2groups3), Is.EqualTo(false));
 
             usersgroupsmodel.Groups2Groups.Remove(usersgroupsmodel.Groups2Groups.FirstOrDefault(r => r.groups_id == groups_id && r.groups_id_members == groups_id2));
             usersgroupsmodel.Groups2Groups.Remove(usersgroupsmodel.Groups2Groups.FirstOrDefault(r => r.groups_id == groups_id2 && r.groups_id_members == groups_id3));
@@ -108,7 +112,7 @@ namespace AB.UsersGroups.Model.Test
 
             usersgroupsmodel.Groups2Groups.Add(groups2groups);
 
-            Assert.IsFalse(usersgroupsmodel.Groups2Groups.CanUpdate(groups2groups));
+            Assert.That(usersgroupsmodel.Groups2Groups.CanUpdate(groups2groups), Is.EqualTo(false));
 
             usersgroupsmodel.Groups2Groups.Remove(groups2groups);
 

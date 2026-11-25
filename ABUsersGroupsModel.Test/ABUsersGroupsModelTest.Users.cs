@@ -1,4 +1,8 @@
-﻿using AB.UsersGroups.Model.Entity;
+﻿#if NETFRAMEWORK
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 using NUnit.Framework;
 
 namespace AB.UsersGroups.Model.Test
@@ -17,14 +21,14 @@ namespace AB.UsersGroups.Model.Test
             users.users_username = users_username;
             users.users_displayname = users_displayname;
 
-            Assert.IsTrue(usersgroupsmodel.Users.CanAdd(users));
+            Assert.That(usersgroupsmodel.Users.CanAdd(users), Is.EqualTo(true));
         }
 
         [Test]
         public void Users_CanAdd2()
         {
             ugp_users users = new ugp_users();
-            Assert.IsFalse(usersgroupsmodel.Users.CanAdd(users));
+            Assert.That(usersgroupsmodel.Users.CanAdd(users), Is.EqualTo(false));
         }
 
         [Test]
@@ -34,7 +38,7 @@ namespace AB.UsersGroups.Model.Test
             ugp_users users = new ugp_users();
             users.users_username = "test<";
             users.users_displayname = "test";
-            Assert.IsFalse(usersgroupsmodel.Users.CanAdd(users));
+            Assert.That(usersgroupsmodel.Users.CanAdd(users), Is.EqualTo(false));
         }
 
         [Test]
@@ -48,7 +52,7 @@ namespace AB.UsersGroups.Model.Test
             users.users_displayname = users_displayname;
             usersgroupsmodel.Users.Add(users);
 
-            Assert.IsFalse(usersgroupsmodel.Users.CanAdd(users));
+            Assert.That(usersgroupsmodel.Users.CanAdd(users), Is.EqualTo(false));
 
             usersgroupsmodel.Users.Remove(users);
         }
@@ -75,7 +79,7 @@ namespace AB.UsersGroups.Model.Test
             usersgroupsmodel.Users.Add(users2);
 
             users2.users_username = users_username;
-            Assert.IsFalse(usersgroupsmodel.Users.CanUpdate(users2));
+            Assert.That(usersgroupsmodel.Users.CanUpdate(users2), Is.EqualTo(false));
 
             usersgroupsmodel.Users.Remove(usersgroupsmodel.Users.Find(users.users_id));
             usersgroupsmodel.Users.Remove(usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == users_username2));
@@ -93,7 +97,7 @@ namespace AB.UsersGroups.Model.Test
 
             usersgroupsmodel.Users.Add(users);
 
-            Assert.IsTrue(usersgroupsmodel.Users.CanRemove(users));
+            Assert.That(usersgroupsmodel.Users.CanRemove(users), Is.EqualTo(true));
 
             string key = GetRandomString(8);
             string value = GetRandomString(8);
@@ -105,7 +109,7 @@ namespace AB.UsersGroups.Model.Test
 
             usersgroupsmodel.UsersExtraAttributes.Add(usersextraattributes);
 
-            Assert.IsFalse(usersgroupsmodel.Users.CanRemove(users));
+            Assert.That(usersgroupsmodel.Users.CanRemove(users), Is.EqualTo(false));
 
             usersgroupsmodel.UsersExtraAttributes.Remove(usersextraattributes);
 
@@ -120,7 +124,7 @@ namespace AB.UsersGroups.Model.Test
 
             usersgroupsmodel.Users2Groups.Add(users2groups);
 
-            Assert.IsFalse(usersgroupsmodel.Users.CanRemove(users));
+            Assert.That(usersgroupsmodel.Users.CanRemove(users), Is.EqualTo(false));
 
             usersgroupsmodel.Users2Groups.Remove(users2groups);
 

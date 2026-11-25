@@ -1,4 +1,10 @@
-﻿namespace AB.UsersGroups.Manager
+﻿#if NETFRAMEWORK
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
+
+namespace AB.UsersGroups.Manager
 {
     partial class FormGroups
     {
@@ -216,7 +222,7 @@
             // 
             // ugp_groupsBindingSource
             // 
-            this.ugp_groupsBindingSource.DataSource = typeof(AB.UsersGroups.Model.Entity.ugp_groups);
+            this.ugp_groupsBindingSource.DataSource = typeof(ugp_groups);
             // 
             // groups_nameTextBox
             // 
@@ -702,11 +708,11 @@
             // 
             // ugp_groups2groupsBindingSource
             // 
-            this.ugp_groups2groupsBindingSource.DataSource = typeof(AB.UsersGroups.Model.Entity.ugp_groups2groups);
+            this.ugp_groups2groupsBindingSource.DataSource = typeof(ugp_groups2groups);
             // 
             // ugp_users2groupsBindingSource
             // 
-            this.ugp_users2groupsBindingSource.DataSource = typeof(AB.UsersGroups.Model.Entity.ugp_users2groups);
+            this.ugp_users2groupsBindingSource.DataSource = typeof(ugp_users2groups);
             // 
             // FormGroups
             // 

@@ -9,7 +9,11 @@ using AB.Data.Model.Helpers;
 using AB.UI.GHF;
 using AB.UsersGroups.Manager.Objects.View;
 using AB.UsersGroups.Model;
+#if NETFRAMEWORK
 using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 using AB.Utils.UI.Helpers;
 using System;
 using System.Collections.Generic;

@@ -1,14 +1,14 @@
-﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
-    <TargetFrameworks>net472</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.UsersGroups.Manager</RootNamespace>
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-    <Version>1.3.30305.0</Version>
-    <AssemblyVersion>1.3.30305.0</AssemblyVersion>
-    <FileVersion>1.3.30305.0</FileVersion>
+    <Version>1.3.32325.1</Version>
+    <AssemblyVersion>1.3.32325.1</AssemblyVersion>
+    <FileVersion>1.3.32325.1</FileVersion>
     <Title>UsersGroups Manager</Title>
     <Product>UsersGroups Manager</Product>
     <Authors>Davide Gironi</Authors>
@@ -70,7 +70,7 @@
     <PackageReference Include="AvioBrain.UserLoginFaker" Version="1.3.32309.1" />
     <PackageReference Include="DG.AdvancedDataGridView" Version="1.1.25411.9" />
   </ItemGroup>
-  <ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
     <Reference Include="System.Data.Entity" />

@@ -1,8 +1,9 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
-using NUnit.Framework;
+﻿using NUnit.Framework;
+#if NETFRAMEWORK
 using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 
 namespace AB.UsersGroups.Model.Test
 {
@@ -31,11 +32,11 @@ namespace AB.UsersGroups.Model.Test
             users2groups.users_id = users_id;
             users2groups.groups_id = groups_id;
 
-            Assert.IsTrue(usersgroupsmodel.Users2Groups.CanAdd(users2groups));
+            Assert.That(usersgroupsmodel.Users2Groups.CanAdd(users2groups), Is.EqualTo(true));
 
             usersgroupsmodel.Users2Groups.Add(users2groups);
 
-            Assert.IsFalse(usersgroupsmodel.Users2Groups.CanAdd(users2groups));
+            Assert.That(usersgroupsmodel.Users2Groups.CanAdd(users2groups), Is.EqualTo(false));
 
             usersgroupsmodel.Users2Groups.Remove(users2groups);
 
@@ -66,7 +67,7 @@ namespace AB.UsersGroups.Model.Test
 
             usersgroupsmodel.Users2Groups.Add(users2groups);
 
-            Assert.IsFalse(usersgroupsmodel.Users2Groups.CanUpdate(users2groups));
+            Assert.That(usersgroupsmodel.Users2Groups.CanUpdate(users2groups), Is.EqualTo(false));
 
             usersgroupsmodel.Users2Groups.Remove(users2groups);
 

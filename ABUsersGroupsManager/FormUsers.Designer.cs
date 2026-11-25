@@ -1,4 +1,10 @@
-﻿namespace AB.UsersGroups.Manager
+﻿#if NETFRAMEWORK
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
+
+namespace AB.UsersGroups.Manager
 {
     partial class FormUsers
     {
@@ -256,7 +262,7 @@
             // 
             // ugp_usersBindingSource
             // 
-            this.ugp_usersBindingSource.DataSource = typeof(AB.UsersGroups.Model.Entity.ugp_users);
+            this.ugp_usersBindingSource.DataSource = typeof(ugp_users);
             // 
             // users_idTextBox
             // 
@@ -379,7 +385,7 @@
             // 
             // ugp_usersextraattributesBindingSource
             // 
-            this.ugp_usersextraattributesBindingSource.DataSource = typeof(AB.UsersGroups.Model.Entity.ugp_usersextraattributes);
+            this.ugp_usersextraattributesBindingSource.DataSource = typeof(ugp_usersextraattributes);
             // 
             // usersextraattributes_valueTextBox
             // 
@@ -733,7 +739,7 @@
             // 
             // ugp_users2groupsBindingSource
             // 
-            this.ugp_users2groupsBindingSource.DataSource = typeof(AB.UsersGroups.Model.Entity.ugp_users2groups);
+            this.ugp_users2groupsBindingSource.DataSource = typeof(ugp_users2groups);
             // 
             // FormUsers
             // 

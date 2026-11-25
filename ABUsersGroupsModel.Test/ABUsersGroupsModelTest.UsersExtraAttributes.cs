@@ -1,4 +1,8 @@
-﻿using AB.UsersGroups.Model.Entity;
+﻿#if NETFRAMEWORK
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 using NUnit.Framework;
 
 namespace AB.UsersGroups.Model.Test
@@ -22,17 +26,17 @@ namespace AB.UsersGroups.Model.Test
             string value = GetRandomString(8);
 
             ugp_usersextraattributes usersextraattributes = new ugp_usersextraattributes();
-            Assert.IsFalse(usersgroupsmodel.UsersExtraAttributes.CanAdd(usersextraattributes));
+            Assert.That(usersgroupsmodel.UsersExtraAttributes.CanAdd(usersextraattributes), Is.EqualTo(false));
 
             usersextraattributes.users_id = users_id;
             usersextraattributes.usersextraattributes_key = key;
             usersextraattributes.usersextraattributes_value = value;
 
-            Assert.IsTrue(usersgroupsmodel.UsersExtraAttributes.CanAdd(usersextraattributes));
+            Assert.That(usersgroupsmodel.UsersExtraAttributes.CanAdd(usersextraattributes), Is.EqualTo(true));
 
             usersgroupsmodel.UsersExtraAttributes.Add(usersextraattributes);
 
-            Assert.IsFalse(usersgroupsmodel.UsersExtraAttributes.CanAdd(usersextraattributes));
+            Assert.That(usersgroupsmodel.UsersExtraAttributes.CanAdd(usersextraattributes), Is.EqualTo(false));
 
             usersgroupsmodel.UsersExtraAttributes.Remove(usersextraattributes);
 
@@ -72,7 +76,7 @@ namespace AB.UsersGroups.Model.Test
 
             usersextraattributes2.usersextraattributes_key = key;
 
-            Assert.IsFalse(usersgroupsmodel.UsersExtraAttributes.CanUpdate(usersextraattributes2));
+            Assert.That(usersgroupsmodel.UsersExtraAttributes.CanUpdate(usersextraattributes2), Is.EqualTo(false));
 
             usersgroupsmodel.UsersExtraAttributes.Remove(usersgroupsmodel.UsersExtraAttributes.Find(usersextraattributes.usersextraattributes_id));
             usersgroupsmodel.UsersExtraAttributes.Remove(usersgroupsmodel.UsersExtraAttributes.FirstOrDefault(r => r.usersextraattributes_key == key2));

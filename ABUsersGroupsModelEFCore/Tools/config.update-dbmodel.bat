@@ -15,7 +15,7 @@ set CONTEXT=%DATABASE%Context
 rem Connectionstring name, as in appSettings App.Config section
 set CONNECTIONSTRINGNAME=%DATABASE%ConnectionString
 rem Additional scaffold parameters
-set SCAFFOLDPARAMS=--no-pluralize --use-database-names
+set SCAFFOLDPARAMS=--no-pluralize --use-database-names --table ugp_groups --table ugp_groups2groups --table ugp_users --table ugp_users2groups --table ugp_usersextraattributes
 
 rem Context dir
 set CONTEXTDIR=Entity\Context
