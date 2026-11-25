@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6af9c15e998e440fa09953aebc408234" Name="Diagram1">
+        <EntityTypeShape EntityType="usersgroupsModel.ugp_groups" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="usersgroupsModel.ugp_groups2groups" Width="1.5" PointX="3" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="usersgroupsModel.ugp_users" Width="1.5" PointX="0.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="usersgroupsModel.ugp_users2groups" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="usersgroupsModel.ugp_usersextraattributes" Width="1.5" PointX="3" PointY="7.5" IsExpanded="true" />
+        <AssociationConnector Association="usersgroupsModel.FK_ugp_groups2groups_ugp_groups" ManuallyRouted="false" />
+        <AssociationConnector Association="usersgroupsModel.FK_ugp_groups2groups_ugp_groups1" ManuallyRouted="false" />
+        <AssociationConnector Association="usersgroupsModel.FK_ugp_users2groups_ugp_groups" ManuallyRouted="false" />
+        <AssociationConnector Association="usersgroupsModel.FK_ugp_users2groups_ugp_users" ManuallyRouted="false" />
+        <AssociationConnector Association="usersgroupsModel.FK_ugp_usersextraattributes_ugp_users" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

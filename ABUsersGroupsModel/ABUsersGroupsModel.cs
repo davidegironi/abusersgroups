@@ -5,9 +5,13 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
 using AB.Data.Model;
+using System;
+#if NETFRAMEWORK
 using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Context;
+#endif
 
 namespace AB.UsersGroups.Model
 {
@@ -19,13 +23,13 @@ namespace AB.UsersGroups.Model
         public UsersExtraAttributesRepository UsersExtraAttributes { get; private set; }
         public Users2GroupsRepository Users2Groups { get; private set; }
         public Groups2GroupsRepository Groups2Groups { get; private set; }
-                
+
         /// <summary>
         /// Initialize UsersGroups Model
         /// </summary>
         public ABUsersGroupsModel(bool loadExtCalls)
         {
-            Type contextType = typeof(usersgroupsEntities);
+            Type contextType = typeof(usersgroupsContext);
             object[] contextParameters = null;
 
             Initialize(loadExtCalls, contextType, contextParameters);
