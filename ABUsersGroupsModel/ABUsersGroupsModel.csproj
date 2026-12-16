@@ -18,7 +18,7 @@
     <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
     <RepositoryUrl>https://github.com/davidegironi/abusersgroups</RepositoryUrl>
     <PackageId>AvioBrain.UsersGroupsModel</PackageId>
-    <PackageTags>datamodel, usersgroups, linq, mini</PackageTags>
+    <PackageTags>datamodel, usersgroups</PackageTags>
     <PackageProjectUrl>https://github.com/davidegironi/abusersgroups</PackageProjectUrl>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageIcon>ico_muggui.png</PackageIcon>
