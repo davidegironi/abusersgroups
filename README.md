@@ -1,7 +1,7 @@
 About
 ===
 
-**ABUsersGroups** is a module to help User and Groups management on .NET.
+**ABUsersGroups** provides .NET tools and data models for managing users, groups, and memberships.
 
 ## Development
 
