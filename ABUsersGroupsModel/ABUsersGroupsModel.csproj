@@ -20,7 +20,7 @@
     <PackageTags>datamodel, usersgroups</PackageTags>
     <PackageProjectUrl>https://github.com/davidegironi/abusersgroups</PackageProjectUrl>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <PackageIcon>ico_muggui.png</PackageIcon>
+    <PackageIcon>ico_muglib.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryType>git</RepositoryType>
@@ -43,15 +43,15 @@
       <PackagePath>
       </PackagePath>
     </None>
-    <None Include="Resources\Images\ico_muggui.png">
+    <None Include="Resources\Images\ico_muglib.png">
       <Pack>True</Pack>
       <PackagePath>
       </PackagePath>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32417.1" />
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32418.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32418.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Configuration" />

@@ -28,7 +28,7 @@
   <Target Name="CopyTestHostConfiguration" AfterTargets="CopyFilesToOutputDirectory" Condition="'$(TargetFramework)' != 'net472' and Exists('$(IntermediateOutputPath)$(TargetFileName).config')">
     <Copy SourceFiles="$(IntermediateOutputPath)$(TargetFileName).config" DestinationFiles="$(OutDir)testhost.dll.config" />
   </Target>
-    <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
     <PackageReference Include="NUnit" Version="3.14.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0">
       <PrivateAssets>all</PrivateAssets>
