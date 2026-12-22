@@ -10,20 +10,20 @@ Legacy packages.config projects: ABUsersGroupsModelEFFramework.csproj. Only list
 
 | Package | Version | Dependency type | Target framework(s) | Project(s) | NuGet license metadata | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
-| AvioBrain.DataConcurrencyHelper | 1.2.32419.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.DataLoggedModel | 1.2.32419.2 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.DataModel | 1.2.32420.2 | Direct, Transitive | net472, net8.0, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj, ABUsersGroupsModel.csproj, ABUsersGroupsModel.Test.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.License | 1.2.32419.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.LinqDataModel | 1.2.32420.1 | Direct, Transitive | net472, net8.0, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj, ABUsersGroupsModel.csproj, ABUsersGroupsModel.Test.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.LoggerEvents | 1.2.32419.3 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.LoggerSQL | 1.2.32419.3 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.LoggerSQLEntity | 1.2.32419.3 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.LoggerSQLEntityUI | 1.2.32419.3 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.PermissionsClient | 1.3.32419.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.SettingsClient | 1.2.32419.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.UIGHF | 1.3.32420.1 | Direct | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.UserLoginFaker | 1.3.32420.1 | Direct | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
-| AvioBrain.UserLoginInterface | 1.3.32420.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.DataConcurrencyHelper | 1.2.32420.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.DataLoggedModel | 1.2.32420.2 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.DataModel | 1.2.32421.2 | Direct, Transitive | net472, net8.0, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj, ABUsersGroupsModel.csproj, ABUsersGroupsModel.Test.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.License | 1.2.32420.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LinqDataModel | 1.2.32421.1 | Direct, Transitive | net472, net8.0, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj, ABUsersGroupsModel.csproj, ABUsersGroupsModel.Test.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LoggerEvents | 1.2.32420.3 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LoggerSQL | 1.2.32420.3 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LoggerSQLEntity | 1.2.32420.3 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.LoggerSQLEntityUI | 1.2.32420.3 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.PermissionsClient | 1.3.32420.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.SettingsClient | 1.2.32420.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.UIGHF | 1.3.32421.1 | Direct | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.UserLoginFaker | 1.3.32421.1 | Direct | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
+| AvioBrain.UserLoginInterface | 1.3.32421.1 | Transitive | net472, net8.0-windows, netcoreapp3.1 | ABUsersGroupsManager.csproj | Package license file: LICENSE | License file found in NuGet cache; not copied |
 | AWSSDK.Core | 3.7.100.14 | Transitive | net472, netcoreapp3.1 | ABUsersGroupsManager.csproj | http://aws.amazon.com/apache2.0/ | URL only; manual review required |
 | AWSSDK.SecurityToken | 3.7.100.14 | Transitive | net472, netcoreapp3.1 | ABUsersGroupsManager.csproj | http://aws.amazon.com/apache2.0/ | URL only; manual review required |
 | Azure.Core | 1.25.0 | Transitive | net8.0 | ABUsersGroupsModel.csproj, ABUsersGroupsModel.Test.csproj, ABUsersGroupsModelEFCore.csproj | MIT | NuGet expression; verify package terms |
